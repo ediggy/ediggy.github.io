@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: replacing scattered hardcoded colors in a large web app with a tiered design-token system, with an interactive demo of how one theme layer drives the whole interface.">
+  <meta name="theme-color" content="#c70088">
+  <title>From Hardcoded Colors to a Design-Token System - Elizabeth Sloan</title>
+  <script>
+    /* Sets the theme before first paint (no flash) and marks JS as available. If script.js never loads, "js" is removed again so nothing stays hidden. */
+    (function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; d.setAttribute('data-theme', t || 'light'); } catch (e) { d.setAttribute('data-theme', 'light'); } setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 4000); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">Elizabeth <span>Sloan</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a class="btn btn-sm" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+              <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <header class="container cs-hero">
+      <p class="breadcrumb"><a href="/portfolio/">Portfolio</a> / Case study</p>
+      <h1>From Hardcoded Colors to a Design-Token System</h1>
+      <p class="lede">How a large web app went from the same colors declared under several names, and hundreds of values pasted into stylesheets, to a tiered token system that components, themes and documentation all share.</p>
+      <dl class="cs-summary">
+        <div><dt>Role</dt><dd>Frontend developer, design-system work <span class="todo">TODO: confirm title</span></dd></div>
+        <div><dt>Team</dt><dd><span class="todo">TODO: confirm team size</span></dd></div>
+        <div><dt>Timeline</dt><dd>2026 <span class="todo">TODO: confirm start and end months</span></dd></div>
+        <div><dt>Tools</dt><dd>CSS custom properties, TypeScript, HTML/CSS documentation slides</dd></div>
+        <div><dt>Outcome</dt><dd>Components now read semantic tokens instead of raw colors. About 60 component stylesheets were remapped, and the team has a developer guide and a color documentation deck.</dd></div>
+      </dl>
+      <ul class="tags">
+        <li class="tag">Design systems</li>
+        <li class="tag">Consistency heuristic</li>
+        <li class="tag">Contrast / WCAG</li>
+        <li class="tag">Audit and inventory</li>
+        <li class="tag">Documentation</li>
+      </ul>
+      <p class="muted">Employer details are anonymized: no product names, screenshots or code. Counts below are approximate and come from my own scripted audits.</p>
+    </header>
+
+    <div class="container cs-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <nav>
+          <ol>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#insights">Insights to decisions</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#solution">Final solution</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="cs-body">
+
+        <section id="contribution" class="reveal">
+          <h2><span class="n">01</span> My contribution</h2>
+          <p>I worked on the token structure, moving component styles over to tokens, the color documentation, and fixing what review turned up. I steered the naming, dropped tiers that weren't earning their place, and carried the team's "no gradients" direction through the new look.</p>
+          <p><span class="todo">TODO: confirm exactly which parts you led versus supported, and how your teammates contributed.</span></p>
+        </section>
+
+        <section id="problem" class="reveal">
+          <h2><span class="n">02</span> Problem</h2>
+          <p>The app's colors had grown organically. Over time that created problems users and developers both felt:</p>
+          <ul>
+            <li>The same colors were declared three or four times under different names, and some tokens were defined but never used.</li>
+            <li>The palette was named with numbers, which told developers nothing about when to use each color.</li>
+            <li>The stylesheets still hardcoded hundreds of values that duplicated token values, and a second, older brand definition lived in another file.</li>
+            <li>Overlapping legacy rules for checkboxes, radios and labels cascaded unpredictably. A change in one dialog could alter another, and some labels ended up with the wrong text color.</li>
+          </ul>
+          <div class="callout">
+            <p class="callout-title">Why it mattered</p>
+            <p>Changing one color meant hunting through dozens of files. Consistency and contrast couldn't be guaranteed, and customers couldn't be given a branded look without touching component code.</p>
+          </div>
+        </section>
+
+        <section id="goals" class="reveal">
+          <h2><span class="n">03</span> Goals</h2>
+          <ul>
+            <li>Cut a very long color list down to a small set of core theme colors, plus a few extras for annotation and color-picker tools.</li>
+            <li>Name colors by <strong>job</strong> (for example "primary text" or "error status"), not by hue, so a palette change never forces a rename.</li>
+            <li>Make every color value live in exactly one place.</li>
+            <li>Document the system so another developer can use it correctly without asking me.</li>
+          </ul>
+        </section>
+
+        <section id="research" class="reveal">
+          <h2><span class="n">04</span> Research</h2>
+          <p>Before designing anything I ran an inventory. A designer's spreadsheet listed about 180 colors. A scripted count of the code found about 473 unique hex values, about 106 <code>rgb()</code> or <code>rgba()</code> values, and about 19 hex values hardcoded in scripts. Those counts come from regex searches, so they are rough. For example, shorthand and longhand versions of the same hex inflate them.</p>
+          <p>The audit also showed usage, not just volume. One accent group of colors had been defined four times and used zero times. The only oranges actually on screen were doing categorical work, not accent work.</p>
+          <p><strong>Methods:</strong> code audit, usage analysis, role mapping of every color, and review against the consistency and standards heuristic.</p>
+        </section>
+
+        <section id="insights" class="reveal">
+          <h2><span class="n">05</span> Insights to decisions</h2>
+          <ul class="insight-list">
+            <li>
+              <div><small>Finding</small>The same color appeared under several names.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Every hex value appears once. Names describe the job, such as primary text, surface background or error status.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Numbered palette names meant nothing to developers.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>I iterated names with the team. "Foreground" became "text-primary" and "all-good" became "status-success".</div>
+            </li>
+            <li>
+              <div><small>Finding</small>The accent group was defined four times and used nowhere.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>I wasn't convinced we needed accent colors, so the tier was dropped. The brand color carries emphasis, and an accent can come back if a real need appears.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Bright annotation colors suit the dark app shell but would fail on white.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>A separate set of 16 visualization colors, with rules for where each can be used.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Warnings needed a readable color, and markers needed a loud one.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Two yellows on purpose: a readable warning yellow for text and badges, and a loud yellow for markers only.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Drawing APIs for canvas and 3D can't read CSS variables. The first annotation drew black.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Resolve the token to its computed value at runtime, then draw.</div>
+            </li>
+          </ul>
+        </section>
+
+        <section id="process" class="reveal">
+          <h2><span class="n">06</span> Process</h2>
+
+          <h3>1. Name the layers</h3>
+          <p>The file ended up with four layers, each with a rule about who may touch it:</p>
+          <ul>
+            <li><strong>Customer theme:</strong> six brand values (primary and secondary, each in three steps). It is the only layer meant to be edited to re-skin the app.</li>
+            <li><strong>Tier 1, primitives:</strong> a numbered gray scale and named hues. Components never use these directly.</li>
+            <li><strong>Tier 2, semantic tokens:</strong> text, surface, border, brand, link, focus ring and status colors. This is what components consume.</li>
+            <li><strong>Markers:</strong> the 16 visualization colors, followed later by component-level tokens for things like buttons and range sliders.</li>
+          </ul>
+
+          <h3>2. Migrate in phases</h3>
+          <p>About 60 component stylesheets were remapped from retired tokens to the new ones. Off-palette values were snapped to the nearest approved color. In a following phase I replaced raw hex values with tokens, starting with non-gray colors and then the lightest grays. My rough count for that phase was about 120 fewer hex literals across 63 files.</p>
+          <p>The visible shifts were reported, not hidden. For example, some white panels became off-white, and the hues used in multi-image comparison changed.</p>
+
+          <h3>3. Review, then document</h3>
+          <p>Review caught problems a build wouldn't: an undefined token that silently removed the text color from disabled buttons, and a primitive swapped into a component that turned a disabled slider track magenta. I documented the system in a slide deck that reads live token values, a copy-paste version for a wiki, and a developer guide with do and don't examples.</p>
+        </section>
+
+        <section id="solution" class="reveal">
+          <h2><span class="n">07</span> Final solution</h2>
+          <p>Here is the idea in miniature. This demo is original, built for this page and not taken from the product. Only the three <strong>theme</strong> values change when you pick a color. The semantic tokens and the sample interface follow. The readouts compute WCAG contrast live.</p>
+
+          <div class="demo" data-demo="tokens">
+            <div class="demo-bar">
+              <h3 class="demo-title">Token explorer</h3>
+              <div class="swatch-row" role="group" aria-label="Pick a theme color">
+                <button class="swatch-btn" type="button" style="--sw:#117762" data-700="#0c5a4a" data-500="#117762" data-200="#bfeee3" aria-pressed="true" aria-label="Teal theme"></button>
+                <button class="swatch-btn" type="button" style="--sw:#c70088" data-700="#7d0055" data-500="#c70088" data-200="#ffd9f0" aria-pressed="false" aria-label="Magenta theme"></button>
+                <button class="swatch-btn" type="button" style="--sw:#2f5fc4" data-700="#1f3f8f" data-500="#2f5fc4" data-200="#d6e2ff" aria-pressed="false" aria-label="Blue theme"></button>
+                <button class="swatch-btn" type="button" style="--sw:#c25400" data-700="#8a3b00" data-500="#c25400" data-200="#ffe2cc" aria-pressed="false" aria-label="Orange theme"></button>
+                <button class="swatch-btn" type="button" style="--sw:#f0a58a" data-700="#b5523a" data-500="#f0a58a" data-200="#fde8e0" aria-pressed="false" aria-label="Peach theme (fails contrast, try it)"></button>
+              </div>
+            </div>
+            <div class="demo-body token-stage" data-stage>
+              <div class="token-panel">
+                <p style="font-weight:800; margin-bottom:.5rem;">Sample interface</p>
+                <p style="margin-bottom:.75rem;"><span class="t-badge">New</span> Components only read semantic tokens.</p>
+                <label for="demo-input" style="font-weight:800; font-size:.9rem;">Patient name</label>
+                <input id="demo-input" class="t-input" value="Jordan Lee">
+                <p class="t-error">Error text uses the error status token.</p>
+                <button class="t-btn" type="button">Save</button>
+                <button class="t-btn alt" type="button">Cancel</button>
+              </div>
+              <div>
+                <ul class="tier-list">
+                  <li><span><strong>Theme</strong> <code>--theme-700</code></span><span class="tier-chip" data-var="--theme-700"></span></li>
+                  <li><span><strong>Theme</strong> <code>--theme-500</code></span><span class="tier-chip" data-var="--theme-500"></span></li>
+                  <li><span><strong>Theme</strong> <code>--theme-200</code></span><span class="tier-chip" data-var="--theme-200"></span></li>
+                  <li><span><strong>Tier 2</strong> <code>--brand</code> reads <code>--theme-500</code></span><span class="tier-chip" data-var="--theme-500"></span></li>
+                  <li><span><strong>Tier 2</strong> <code>--brand-subtle</code> reads <code>--theme-200</code></span><span class="tier-chip" data-var="--theme-200"></span></li>
+                </ul>
+                <div class="contrast-readout" data-contrast data-fg="white" data-bg="--theme-500">
+                  <span>White text on button:</span><strong class="ratio">-</strong><span class="pill">-</span>
+                </div>
+                <div class="contrast-readout" data-contrast data-fg="--theme-700" data-bg="--theme-200">
+                  <span>Badge text on badge background:</span><strong class="ratio">-</strong><span class="pill">-</span>
+                </div>
+              </div>
+            </div>
+            <p class="demo-note">AA for normal text needs 4.5:1. Try the peach swatch to see a brand color that looks friendly but fails.</p>
+          </div>
+        </section>
+
+        <section id="results" class="reveal">
+          <h2><span class="n">08</span> Results</h2>
+          <p><strong>What changed:</strong></p>
+          <ul>
+            <li>Components read semantic tokens rather than raw colors, and each color value lives in one place.</li>
+            <li>About 60 component stylesheets were remapped to the new tokens.</li>
+            <li>In one phase of replacing hex values, the count outside the token file went from about 436 to about 314 (my rough count).</li>
+            <li>The team has a color documentation deck, a wiki version and a developer guide. The last remaining raw colors in scripts were still being removed.</li>
+          </ul>
+          <div class="callout">
+            <p class="callout-title">What I don't have yet</p>
+            <p>There was no formal contrast audit, user testing or before-and-after measurement. <span class="todo">TODO: add any numbers you have, such as final literal count or bug counts.</span></p>
+          </div>
+          <h3>How I would measure success</h3>
+          <ul>
+            <li>Raw color literals remaining, enforced by a lint rule.</li>
+            <li>Share of text and control pairs that pass WCAG AA in an automated contrast audit.</li>
+            <li>Time for a developer to ship a customer-branded theme.</li>
+            <li>Color-related UI bugs per release.</li>
+          </ul>
+        </section>
+
+        <section id="reflection" class="reveal">
+          <h2><span class="n">09</span> Reflection</h2>
+          <ul>
+            <li><strong>Snapping colors causes visible shifts.</strong> Compare old and new renders before calling something a regression. At least once, a button state was "restored" when the old version had no visible difference.</li>
+            <li><strong>Fill in the semantic layer early.</strong> Empty semantic tokens were the biggest gap midway through, and they invite shortcuts.</li>
+            <li><strong>Review beats builds.</strong> Missing and misused tokens don't fail a build. They fail on screen.</li>
+          </ul>
+          <p><strong>What I'd test next:</strong> a contrast audit across both the dark shell and light surfaces, and visual regression tests so color changes are caught in review.</p>
+        </section>
+
+      </article>
+    </div>
+
+    <nav class="container cs-pager" aria-label="More projects">
+      <a class="prev" href="/formal-methods-lab/"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous project</small><strong>Making Formal-Methods Timelines Understandable</strong></a>
+      <a class="next" href="/component-library/"><small>Next project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small><strong>Standardizing Controls and Building a Component Library</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Elizabeth Sloan</p>
+        <p class="muted">HCI researcher and UX engineer in Rock Island, Illinois. Open to remote work.</p>
+      </div>
+      <ul class="footer-links">
+        <li class="email"><noscript>My email address is hidden from spam bots and needs JavaScript to appear. You can also find it on my LinkedIn profile or in my <a href="/assets/resume.pdf">resume PDF</a>.</noscript></li>
+        <li><a href="https://www.linkedin.com/in/elizabethsloanweb/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a href="https://github.com/ediggy"><i class="fa-brands fa-square-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot_info">Copyright 2023-2026 Elizabeth Sloan</div>
+  </footer>
+</body>
+
+</html>

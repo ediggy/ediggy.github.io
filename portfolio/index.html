@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case studies by Elizabeth Sloan: NASA Lunar Gateway timeline visualization research, a formal-methods visualization study, a design-token system, a component library, AI-assisted findings review, an ecommerce redesign, a customizable weather app, a 3D map editor and a first portfolio site.">
+  <meta name="theme-color" content="#c70088">
+  <title>Portfolio - Elizabeth Sloan</title>
+  <script>
+    /* Sets the theme before first paint (no flash) and marks JS as available. If script.js never loads, "js" is removed again so nothing stays hidden. */
+    (function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; d.setAttribute('data-theme', t || 'light'); } catch (e) { d.setAttribute('data-theme', 'light'); } setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 4000); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">Elizabeth <span>Sloan</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/portfolio/" aria-current="page">Portfolio</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a class="btn btn-sm" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+              <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container page-head">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Nine projects, with the thinking behind them</h1>
+      <p class="lede">Each case study covers the problem, my contribution, the research, the decisions that followed and what happened. Filter by topic, or just start at the top.</p>
+    </div>
+
+    <div class="container">
+      <div class="filters" data-filters role="group" aria-label="Filter projects">
+        <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-chip" type="button" data-filter="design-systems" aria-pressed="false">Design systems</button>
+        <button class="filter-chip" type="button" data-filter="research" aria-pressed="false">Research</button>
+        <button class="filter-chip" type="button" data-filter="ai" aria-pressed="false">AI</button>
+        <button class="filter-chip" type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter-chip" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+        <button class="filter-chip" type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
+      </div>
+      <p class="filters-note" id="filter-note" role="status" aria-live="polite"></p>
+
+      <ul class="project-grid">
+
+        <li class="project-card reveal" data-cats="research">
+          <div class="project-thumb"><img src="/assets/images/lunar-gateway-timeline/thumbnail.svg" width="640" height="400" alt="Abstract illustration of a heat-map table: rows of variables, columns of time steps, darker cells where more simulated runs failed." loading="lazy"></div>
+          <div class="project-body">
+            <ul class="tags"><li class="tag">Research</li><li class="tag">Data visualization</li><li class="tag">Formal methods</li></ul>
+            <h2><a href="/lunar-gateway-timeline/">Visualizing Verification Results for Lunar Gateway Timelines</a></h2>
+            <p class="project-meta">2023 - 2025 &middot; NASA-funded research, Iowa State University</p>
+            <p class="summary">A heat-map table that shows where, and how often, a spacecraft timeline fails across many simulated runs. Published at SpaceCHI 2025.</p>
+            <span class="project-cta">Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </li>
+
+        <li class="project-card reveal" data-cats="research" style="--i:1">
+          <div class="project-thumb"><img src="/assets/images/formal-methods-lab/thumbnail.svg" width="640" height="400" alt="Abstract illustration comparing a circles-and-arrows timeline diagram with a compact grid timeline of the same Boolean data." loading="lazy"></div>
+          <div class="project-body">
+            <ul class="tags"><li class="tag">Research</li><li class="tag">Focus group</li><li class="tag">Visualization</li></ul>
+            <h2><a href="/formal-methods-lab/">Making Formal-Methods Timelines Understandable</a></h2>
+            <p class="project-meta">2023 - 2025 &middot; Laboratory for Temporal Logic, Iowa State University</p>
+            <p class="summary">A survey of time-oriented visualizations and a focus-group pilot study that found automata-style diagrams confused even expert readers.</p>
+            <span class="project-cta">Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </li>
+
+        <li class="project-card reveal" data-cats="design-systems web">
+          <div class="project-thumb"><img src="/assets/images/design-tokens/thumbnail.svg" width="640" height="400" alt="Abstract illustration of three stacked layers of color swatches: primitives, semantic tokens and component tokens." loading="lazy"></div>
+          <div class="project-body">
+            <ul class="tags"><li class="tag">Design systems</li><li class="tag">Accessibility</li><li class="tag">Frontend</li></ul>
+            <h2><a href="/design-tokens/">From Hardcoded Colors to a Design-Token System</a></h2>
+            <p class="project-meta">2026 &middot; Clinical imaging platform</p>
+            <p class="summary">Replacing hundreds of scattered color values with a tiered token system that components, themes and documentation share.</p>
+            <span class="project-cta">Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </li>
+
+        <li class="project-card reveal" data-cats="design-systems web" style="--i:1">
+          <div class="project-thumb"><img src="/assets/images/component-library/thumbnail.svg" width="640" height="400" alt="Abstract illustration of consistent form controls: a button, checkbox, radio button, switch and slider." loading="lazy"></div>
+          <div class="project-body">
+            <ul class="tags"><li class="tag">Design systems</li><li class="tag">Interaction states</li><li class="tag">Accessibility</li></ul>
+            <h2><a href="/component-library/">Standardizing Controls and Building a Component Library</a></h2>
+            <p class="project-meta">2026 &middot; Clinical imaging platform</p>
+            <p class="summary">Making buttons, checkboxes, dialogs and tabs behave consistently, and documenting them so the next developer can reuse them.</p>
+            <span class="project-cta">Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </li>
+
+        <li class="project-card reveal" data-cats="ai web">
+          <div class="project-thumb"><img src="/assets/images/ai-findings-review/thumbnail.svg" width="640" height="400" alt="Abstract illustration of an image viewer with outlined findings and a side panel of zoomed cards." loading="lazy"></div>
+          <div class="project-body">
+            <ul class="tags"><li class="tag">AI</li><li class="tag">Interaction design</li><li class="tag">User control</li></ul>
+            <h2><a href="/ai-findings-review/">AI-Assisted Findings Review</a></h2>
+            <p class="project-meta">2026 &middot; Clinical imaging platform</p>
+            <p class="summary">A side panel that surfaces AI findings in priority order, stays under the user's control and explains itself when it can't help.</p>
+            <span class="project-cta">Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </li>
+
+        <li class="project-card reveal" data-cats="research web mobile" style="--i:1">
+          <div class="project-thumb"><img src="/assets/images/maynooth/thumbnail.jpg" width="640" height="400" alt="Preview of the hero section of the Maynooth Furniture website on desktop and mobile." loading="lazy"></div>
+          <div class="project-body">
+            <ul class="tags"><li class="tag">User research</li><li class="tag">Usability testing</li><li class="tag">Prototyping</li></ul>
+            <h2><a href="/maynooth/">Maynooth Furniture</a></h2>
+            <p class="project-meta">April 2022 - June 2022</p>
+            <p class="summary">An ecommerce redesign for a growing furniture company, shaped by user profiles and two rounds of remote usability testing.</p>
+            <span class="project-cta">Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </li>
+
+        <li class="project-card reveal" data-cats="research mobile">
+          <div class="project-thumb"><img src="/assets/images/flexforecast/thumbnail.jpg" width="640" height="400" alt="The menu and home screen of the Flex Forecast weather app." loading="lazy"></div>
+          <div class="project-body">
+            <ul class="tags"><li class="tag">Competitor review</li><li class="tag">Agile / Scrum</li><li class="tag">Android</li></ul>
+            <h2><a href="/flexforecast/">Flex Forecast</a></h2>
+            <p class="project-meta">February 2023 - May 2023</p>
+            <p class="summary">A weather app that lets people choose what they see, built after reading the complaints about popular weather apps.</p>
+            <span class="project-cta">Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </li>
+
+        <li class="project-card reveal" data-cats="desktop" style="--i:1">
+          <div class="project-thumb"><img src="/assets/images/mapplication/thumbnail.jpg" width="640" height="400" alt="The welcome and main screens of the Avocet Map Application." loading="lazy"></div>
+          <div class="project-body">
+            <ul class="tags"><li class="tag">Agile / Scrum</li><li class="tag">Desktop</li><li class="tag">Java</li></ul>
+            <h2><a href="/avocetmapplication/">Avocet Map Application</a></h2>
+            <p class="project-meta">September 2022 - December 2022</p>
+            <p class="summary">A CAD tool for building printable 3D game terrain, designed and built by a four-person agile team over 14 weeks.</p>
+            <span class="project-cta">Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </li>
+
+        <li class="project-card reveal" data-cats="web">
+          <div class="project-thumb"><img src="/assets/images/sloanweb/thumbnail.jpg" width="640" height="400" alt="The welcome and main screens of Sloan Web Designs." loading="lazy"></div>
+          <div class="project-body">
+            <ul class="tags"><li class="tag">Solo project</li><li class="tag">Wireframing</li><li class="tag">Frontend</li></ul>
+            <h2><a href="/sloanweb/">Sloan Web Designs</a></h2>
+            <p class="project-meta">June 2022 - September 2022</p>
+            <p class="summary">My first end-to-end web project: research, wireframes, a hi-fi prototype, code and deployment, all done solo.</p>
+            <span class="project-cta">Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Elizabeth Sloan</p>
+        <p class="muted">HCI researcher and UX engineer in Rock Island, Illinois. Open to remote work.</p>
+      </div>
+      <ul class="footer-links">
+        <li class="email"><noscript>My email address is hidden from spam bots and needs JavaScript to appear. You can also find it on my LinkedIn profile or in my <a href="/assets/resume.pdf">resume PDF</a>.</noscript></li>
+        <li><a href="https://www.linkedin.com/in/elizabethsloanweb/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a href="https://github.com/ediggy"><i class="fa-brands fa-square-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot_info">Copyright 2023-2026 Elizabeth Sloan</div>
+  </footer>
+</body>
+
+</html>

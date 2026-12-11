@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Three stacked layers of color swatches">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1230"/>
+      <stop offset="1" stop-color="#17121a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g font-family="Nunito, Arial, sans-serif" font-size="13" font-weight="700" fill="#d8ced4">
+    <!-- Tier 1: primitives -->
+    <text x="48" y="64">TIER 1  PRIMITIVES</text>
+    <g>
+      <rect x="48" y="76" width="56" height="44" rx="8" fill="#fff0f9"/>
+      <rect x="112" y="76" width="56" height="44" rx="8" fill="#ffb3e1"/>
+      <rect x="176" y="76" width="56" height="44" rx="8" fill="#f23cae"/>
+      <rect x="240" y="76" width="56" height="44" rx="8" fill="#c70088"/>
+      <rect x="304" y="76" width="56" height="44" rx="8" fill="#7d0055"/>
+      <rect x="368" y="76" width="56" height="44" rx="8" fill="#4fd1b5"/>
+      <rect x="432" y="76" width="56" height="44" rx="8" fill="#117762"/>
+      <rect x="496" y="76" width="56" height="44" rx="8" fill="#4a3f46"/>
+      <rect x="560" y="76" width="32" height="44" rx="8" fill="#17121a" stroke="#55464f"/>
+    </g>
+    <!-- Tier 2: semantic -->
+    <text x="48" y="168">TIER 2  SEMANTIC</text>
+    <g>
+      <rect x="48" y="180" width="168" height="44" rx="22" fill="#c70088"/>
+      <text x="132" y="208" text-anchor="middle" fill="#ffffff">--brand</text>
+      <rect x="228" y="180" width="168" height="44" rx="22" fill="#f6f1f4"/>
+      <text x="312" y="208" text-anchor="middle" fill="#17121a">--text-primary</text>
+      <rect x="408" y="180" width="184" height="44" rx="22" fill="#c4261d"/>
+      <text x="500" y="208" text-anchor="middle" fill="#ffffff">--status-error</text>
+    </g>
+    <!-- Tier 3: component -->
+    <text x="48" y="272">TIER 3  COMPONENT</text>
+    <g>
+      <rect x="48" y="284" width="150" height="52" rx="10" fill="#de0f98"/>
+      <text x="123" y="316" text-anchor="middle" fill="#ffffff" font-size="15">Save</text>
+      <rect x="214" y="284" width="150" height="52" rx="10" fill="none" stroke="#a899a2" stroke-width="2"/>
+      <text x="289" y="316" text-anchor="middle" fill="#f6f1f4" font-size="15">Cancel</text>
+      <rect x="380" y="284" width="104" height="52" rx="26" fill="#3a1730"/>
+      <text x="432" y="316" text-anchor="middle" fill="#ffb3e1" font-size="14">Badge</text>
+      <rect x="500" y="294" width="92" height="32" rx="16" fill="#de0f98"/>
+      <circle cx="574" cy="310" r="11" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

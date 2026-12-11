@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: Flex Forecast, a student-built Android weather app that lets users choose what appears on their screen. Competitor review, a scope tradeoff on drag and drop, and agile delivery over three sprints.">
+  <meta name="theme-color" content="#c70088">
+  <title>Flex Forecast - Elizabeth Sloan</title>
+  <script>
+    /* Sets the theme before first paint (no flash) and marks JS as available. If script.js never loads, "js" is removed again so nothing stays hidden. */
+    (function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; d.setAttribute('data-theme', t || 'light'); } catch (e) { d.setAttribute('data-theme', 'light'); } setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 4000); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">Elizabeth <span>Sloan</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a class="btn btn-sm" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+              <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <header class="container cs-hero">
+      <p class="breadcrumb"><a href="/portfolio/">Portfolio</a> / Case study</p>
+      <h1>Flex Forecast</h1>
+      <p class="lede">A student-built Android weather app that lets people decide what appears on their home screen, designed around the complaints users make about popular weather apps.</p>
+      <dl class="cs-summary">
+        <div><dt>Role</dt><dd>Scrum Master, UX/UI designer, Git expert</dd></div>
+        <div><dt>Team</dt><dd>Four people: me and 3 other Java developers</dd></div>
+        <div><dt>Timeline</dt><dd>February 2023 - May 2023 (14 weeks, 3 sprints)</dd></div>
+        <div><dt>Tools</dt><dd>Java, Android Studio, a national weather data API, Git/GitHub</dd></div>
+        <div><dt>Outcome</dt><dd>A working app where users choose what to see with toggle switches. Not yet ready for the Play Store.</dd></div>
+      </dl>
+      <ul class="tags">
+        <li class="tag">Competitor review</li>
+        <li class="tag">Feature brainstorming</li>
+        <li class="tag">Agile / Scrum</li>
+        <li class="tag">Scope tradeoff</li>
+        <li class="tag">Informal user testing</li>
+      </ul>
+    </header>
+
+    <div class="container cs-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <nav>
+          <ol>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#insights">Insights to decisions</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#solution">Final solution</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="cs-body">
+
+        <section id="contribution" class="reveal">
+          <h2><span class="n">01</span> My contribution</h2>
+          <p>I was the Scrum Master, UX/UI designer and Git expert, working alongside 3 other Java developers. As a group we decided the project specs. I did the competitor and review research and the UX/UI design, and ran the team's agile process.</p>
+          <p>I did not work on the location searching or the radar. Those were my teammates' work, and I'm proud of what they built.</p>
+        </section>
+
+        <section id="problem" class="reveal">
+          <h2><span class="n">02</span> Problem</h2>
+          <p>Weather apps do not let users decide what they would like to see on their weather screen. We wanted to give the user full control over the information shown in their app.</p>
+          <figure>
+            <img src="/assets/images/flexforecast/LoFi_Planning_Whiteboard.jpg" alt="Whiteboard sketch of the app's flow: a settings screen, a menu with widgets, a default home screen, an edit mode reached with press and hold, a widget edit screen and a single widget screen." loading="lazy">
+            <figcaption>Early whiteboard planning with the team.</figcaption>
+          </figure>
+        </section>
+
+        <section id="goals" class="reveal">
+          <h2><span class="n">03</span> Goals</h2>
+          <p>We needed to create a user-friendly app that was extensible and focused on letting users control what information appears in their weather application.</p>
+          <figure>
+            <img src="/assets/images/flexforecast/goals.png" alt="Four goals. Elegance: code should be easy to read and continue, no matter who the programmer is. Extensibility: the program should be extensible to meet users' needs as they grow. Iteration: each step needs to improve the last and move us closer to our goal. UX/UI design: the end user should be able to achieve their goals without any guidance from the program." loading="lazy">
+          </figure>
+        </section>
+
+        <section id="research" class="reveal">
+          <h2><span class="n">04</span> Research</h2>
+          <p>One teammate had meteorology experience and was skilled with APIs, so a weather app made sense. We all knew Java, so we chose an Android Studio project.</p>
+          <p>To find a twist that would make the app stand out from hundreds of others, I dug into the reviews of all the popular weather apps, and some of the more obscure but highly rated ones. I audited each app's features, noting what was good and bad, and made a short list of the top complaints.</p>
+          <figure>
+            <img src="/assets/images/flexforecast/research.png" alt="Notes titled Weather App Audits, the good and the bad. They list features, good points and bad points for two Android weather apps, one rated 3.3 stars and the other the Weather Channel app." loading="lazy">
+            <figcaption>My weather app audit notes.</figcaption>
+          </figure>
+          <p><span class="todo">TODO: add how many apps you audited and the exact list of top complaints.</span></p>
+        </section>
+
+        <section id="insights" class="reveal">
+          <h2><span class="n">05</span> Insights to decisions</h2>
+          <ul class="insight-list">
+            <li>
+              <div><small>Finding</small>Aside from too many ads, the biggest complaint was that people had a hard time finding the information they wanted.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>No ads, and let users customize which weather information they see.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Our first idea was to let users drag, drop, add and remove widgets. After several weeks the drag-and-drop interface wasn't done and we ran out of time in the sprint.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>We cut scope. Toggle switches let the user pick what is displayed. It isn't the full customization we wanted, but it keeps part of the original design.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Friends and family wanted all of their saved locations displayed on the home screen.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>We weren't able to implement it, so it is the first thing to take on next.</div>
+            </li>
+          </ul>
+        </section>
+
+        <section id="process" class="reveal">
+          <h2><span class="n">06</span> Process</h2>
+
+          <h3>Designing</h3>
+          <p>With the idea set, we brainstormed features on sticky notes and sorted them into groups such as app capabilities, customization, user feedback and features. One group held a single rule: no ads or paywalls.</p>
+          <figure>
+            <img src="/assets/images/flexforecast/sticky_notes.png" alt="Sticky notes sorted into columns: app capabilities, compatibility requirements, user experience and interface, user feedback, customization, features and general. The general column says no ads or pay walls." loading="lazy">
+          </figure>
+          <figure>
+            <img src="/assets/images/flexforecast/LoFi_Planning.png" alt="Low-fidelity wireframes: settings, a menu with a widget list, the home screen and an edited home screen, a location manager, a widget manager, a widget editor and a weather radar screen." loading="lazy">
+            <figcaption>Low-fidelity wireframes connecting all screens.</figcaption>
+          </figure>
+
+          <h3>Developing</h3>
+          <p>Drag and drop looks simple on paper but is a huge pain to build. Once we changed to toggle switches, we could focus on robustness: the UI and making the API work. My teammates also added location searching and radar placement.</p>
+          <figure>
+            <img src="/assets/images/flexforecast/code_snippit.png" alt="A code snippet from the Flex Forecast project." loading="lazy">
+          </figure>
+
+          <h3>Deploying</h3>
+          <p>The app is not ready for the Play Store. It is still full of bugs, and the list of icons for all weather types is incomplete (there are a lot of weather types). Our team may continue the idea, but our GitHub repo will remain private. You can read more on <a href="https://sites.google.com/augustana.edu/computersciencesi/blog">our official blog</a>.</p>
+
+          <h3>Testing</h3>
+          <p>We tested the app on friends and family. They gave us good suggestions we weren't able to implement, such as showing all locations on the home screen. If we continue, user testing is where we will start.</p>
+        </section>
+
+        <section id="solution" class="reveal">
+          <h2><span class="n">07</span> Final solution</h2>
+          <figure>
+            <img src="/assets/images/flexforecast/final_main.jpg" alt="Seven final app screens: the menu, a home screen with a Spokane forecast and a flood watch alert, settings with a temperature unit choice, manage widgets with toggle switches, manage locations, a weather radar map and an education page." loading="lazy">
+          </figure>
+          <figure>
+            <img src="/assets/images/flexforecast/final_demo.png" alt="Five screens showing the widget toggles at work. Switching widgets on or off changes what the home screen shows, such as hourly forecast only." loading="lazy">
+            <figcaption>Toggling widgets changes what the home screen shows.</figcaption>
+          </figure>
+        </section>
+
+        <section id="results" class="reveal">
+          <h2><span class="n">08</span> Results</h2>
+          <p>Flex Forecast is a good display of our team's ability. It includes an API that takes national weather data and displays it. It can show different types of data depending on what the user wants through the app's settings, and the UI is welcoming and easy to use.</p>
+          <h3>Delivery</h3>
+          <ul>
+            <li>Delivered a working app in 3 sprints over 14 weeks.</li>
+            <li>Made a scope decision (toggles instead of drag and drop) to keep the project on track.</li>
+            <li>Known gaps: bugs and incomplete weather icons.</li>
+          </ul>
+          <h3>How I would measure success</h3>
+          <ul>
+            <li>How many widgets people turn on or off, and whether they keep their settings.</li>
+            <li>Task success in finding a specific piece of information, compared with a popular weather app.</li>
+          </ul>
+          <p><span class="todo">TODO: add anything you learned from the friends-and-family sessions, such as how many people and what they did.</span></p>
+        </section>
+
+        <section id="reflection" class="reveal">
+          <h2><span class="n">09</span> Reflection</h2>
+          <ul>
+            <li>Using Java with Android Studio was, we learned later, a foolish endeavor, but we made it work.</li>
+            <li>I'd spike risky interactions like drag and drop in the first sprint, before committing the design to them.</li>
+            <li>We kept part of our original design by changing the interaction, not dropping the goal.</li>
+          </ul>
+          <p><strong>What I'd test next:</strong> show all saved locations on the home screen, then run a short usability test comparing toggles with a lighter-weight drag-and-drop prototype.</p>
+        </section>
+
+      </article>
+    </div>
+
+    <nav class="container cs-pager" aria-label="More projects">
+      <a class="prev" href="/maynooth/"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous project</small><strong>Maynooth Furniture</strong></a>
+      <a class="next" href="/avocetmapplication/"><small>Next project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small><strong>Avocet Map Application</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Elizabeth Sloan</p>
+        <p class="muted">HCI researcher and UX engineer in Rock Island, Illinois. Open to remote work.</p>
+      </div>
+      <ul class="footer-links">
+        <li class="email"><noscript>My email address is hidden from spam bots and needs JavaScript to appear. You can also find it on my LinkedIn profile or in my <a href="/assets/resume.pdf">resume PDF</a>.</noscript></li>
+        <li><a href="https://www.linkedin.com/in/elizabethsloanweb/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a href="https://github.com/ediggy"><i class="fa-brands fa-square-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot_info">Copyright 2023-2026 Elizabeth Sloan</div>
+  </footer>
+</body>
+
+</html>

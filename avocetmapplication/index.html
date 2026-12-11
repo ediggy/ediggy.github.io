@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: the Avocet Map Application, a Maven-based Java CAD tool for building printable 3D RPG terrain. Built by a four-person agile team over three sprints, with a focus on extensibility and minimal technical debt.">
+  <meta name="theme-color" content="#c70088">
+  <title>Avocet Map Application - Elizabeth Sloan</title>
+  <script>
+    /* Sets the theme before first paint (no flash) and marks JS as available. If script.js never loads, "js" is removed again so nothing stays hidden. */
+    (function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; d.setAttribute('data-theme', t || 'light'); } catch (e) { d.setAttribute('data-theme', 'light'); } setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 4000); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">Elizabeth <span>Sloan</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a class="btn btn-sm" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+              <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <header class="container cs-hero">
+      <p class="breadcrumb"><a href="/portfolio/">Portfolio</a> / Case study</p>
+      <h1>Avocet Map Application</h1>
+      <p class="lede">A Maven-based CAD tool that lets everyday people create a printable 3D RPG terrain, built by a four-person agile team over 14 weeks for a real client.</p>
+      <dl class="cs-summary">
+        <div><dt>Role</dt><dd>Scrum Master, UX/UI designer, Git expert</dd></div>
+        <div><dt>Team</dt><dd>Four people: me and 3 other Java developers</dd></div>
+        <div><dt>Timeline</dt><dd>September 2022 - December 2022 (14 weeks, 3 sprints)</dd></div>
+        <div><dt>Tools</dt><dd>Java, JavaFX, Maven, JUnit, Git/GitHub, Discord</dd></div>
+        <div><dt>Outcome</dt><dd>A robust, extensible app with minimal technical debt. The client was very satisfied, and the 3D prints worked.</dd></div>
+      </dl>
+      <ul class="tags">
+        <li class="tag">Agile / Scrum</li>
+        <li class="tag">Industry-standard layout review</li>
+        <li class="tag">MVC</li>
+        <li class="tag">Unit testing</li>
+        <li class="tag">Technical debt</li>
+      </ul>
+    </header>
+
+    <div class="container cs-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <nav>
+          <ol>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#insights">Insights to decisions</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#solution">Final solution</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="cs-body">
+
+        <section id="contribution" class="reveal">
+          <h2><span class="n">01</span> My contribution</h2>
+          <p>I was the Scrum Master, UX/UI designer and Git expert. We were given an overview of what the client wanted, and from there we created the application together over 14 weeks.</p>
+          <ul>
+            <li><strong>Scrum Master:</strong> ran the team's agile process across 3 sprints. The team communicated through a private Discord server.</li>
+            <li><strong>UX/UI designer:</strong> led the tool layout and design research.</li>
+            <li><strong>Git expert:</strong> managed how the team used Git/GitHub.</li>
+          </ul>
+          <p><span class="todo">TODO: add the features or code you personally wrote.</span></p>
+        </section>
+
+        <section id="problem" class="reveal">
+          <h2><span class="n">02</span> Problem</h2>
+          <p>Our client explained that consumers wanted to create their own unique game boards to play with their groups. We needed to build software that gives everyday people the chance to bring their imaginations to life through a printable game board.</p>
+          <figure>
+            <img src="/assets/images/mapplication/LoFi_Planning.jpg" alt="Whiteboard notes from a team meeting: a sketch of the app with a top bar toggle and a side bar of tools (select, remove, add, zoom, height), the avocado mascot with the slogan 'Chaos until it works', and tasks for the weekend." loading="lazy">
+            <figcaption>Low-fidelity team planning on a whiteboard.</figcaption>
+          </figure>
+        </section>
+
+        <section id="goals" class="reveal">
+          <h2><span class="n">03</span> Goals</h2>
+          <p>We needed a user-friendly application that was extensible, and that let users quickly and intuitively create their game boards. It also needed to be compatible with 3D printing hardware.</p>
+          <figure>
+            <img src="/assets/images/mapplication/goals.jpg" alt="Four goals. Elegance: our code should be easy to read and continue, no matter who the programmer is. Extensibility: our program should be extensible to meet users' needs as they grow. Iteration: each step needs to improve the last and move us forward to the client's goals. UX/UI design: the end user needs to be able to easily achieve their goals without any guidance from the program." loading="lazy">
+          </figure>
+        </section>
+
+        <section id="research" class="reveal">
+          <h2><span class="n">04</span> Research</h2>
+          <p>Most of our first sprint went into design and ideation. We took the time to learn the industry standards for tool layouts, and compared our tool palette with what users would actually use.</p>
+          <p><span class="todo">TODO: add which tools you compared against and what you concluded.</span></p>
+        </section>
+
+        <section id="insights" class="reveal">
+          <h2><span class="n">05</span> Insights to decisions</h2>
+          <ul class="insight-list">
+            <li>
+              <div><small>Finding</small>This was the first time most of us had worked together.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>We took time to learn each person's strengths and weaknesses, and assigned tasks based on availability and skills.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Technical debt was a big concern for the team.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>We planned how each class and function would interact before coding, and kept to the MVC pattern.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Different ways of setting tile heights created dependencies between classes.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>We spent a meeting day in sprint 2 cleaning up dependencies, and made the tile class responsible for setting its own height. Users can now set a height or step it up and down, and a future height-increment setting needs only a couple of lines outside the height method.</div>
+            </li>
+          </ul>
+        </section>
+
+        <section id="process" class="reveal">
+          <h2><span class="n">06</span> Process</h2>
+
+          <h3>Designing</h3>
+          <p>The beginning phase was a lot of brainstorming, for the product and for our team dynamics.</p>
+          <figure>
+            <img src="/assets/images/mapplication/final_welcome.jpg" alt="The welcome screen of the Avocet Map Application." loading="lazy">
+          </figure>
+          <figure>
+            <img src="/assets/images/mapplication/3D_Preview.png" alt="A gray 3D preview of a block terrain with raised and lowered areas." loading="lazy">
+            <figcaption>The 3D preview.</figcaption>
+          </figure>
+          <p>We used Git/GitHub to manage our code (<a href="https://github.com/AugustanaCSC305Fall22/AvocetRepo">check out the repo here</a>) and communicated through a private Discord server. Each week we met as a group to build and design the larger parts of the project. During the week we met in pairs, or coded individually, to keep progress moving.</p>
+          <p>Our code followed the MVC pattern, and our focus was always on minimizing technical debt. We carefully planned how each function and class would interact, and aimed for simple code that solved complex problems.</p>
+
+          <h3>Developing</h3>
+          <p>To minimize time spent coding, we first made sure we had a solid foundation for the features the client needed. We thought through how each new feature would work, how it would interact with the rest of the code, and what steps we'd need to build it. That meant that when we ended up with less elegant code, it didn't take much effort to refactor.</p>
+          <figure>
+            <img src="/assets/images/mapplication/code_snippit.jpg" alt="Java code in an IDE showing a documented setHeight method that either sets or increments the height of selected tiles, next to the project's folder structure." loading="lazy">
+          </figure>
+
+          <h3>Testing</h3>
+          <p>Testing wasn't a huge part of this project, since much of the work was UI. However, we used JUnit tests for the save and load features and for a few backend map-editing methods, such as cropping the grid and checking tile height limits.</p>
+        </section>
+
+        <section id="solution" class="reveal">
+          <h2><span class="n">07</span> Final solution</h2>
+          <figure>
+            <img src="/assets/images/mapplication/final_main.jpg" alt="The Avocet Map Builder editor. A left toolbar has Area Select, Raise Tile, Lower Tile, Deselect All, zoom, a height slider, advanced options, Resize Grid and Preview in 3D. A grid of numbered tiles is shaded by height." loading="lazy">
+            <figcaption>The main editor.</figcaption>
+          </figure>
+        </section>
+
+        <section id="results" class="reveal">
+          <h2><span class="n">08</span> Results</h2>
+          <p>The Avocet Map Application is an extensible, robust, elegantly designed piece of software with minimal technical debt. The client was very satisfied with the final product. If another team wants to continue it, the code is easy to read, with strong variable and function names and comments for anything not self-documenting.</p>
+          <figure>
+            <img src="/assets/images/mapplication/printed_map.jpg" alt="A blue 3D-printed terrain with stepped walls and raised blocks." loading="lazy">
+          </figure>
+          <figure>
+            <img src="/assets/images/mapplication/pointy_printed_map.jpg" alt="A green 3D-printed stepped pyramid with a tall block on top." loading="lazy">
+            <figcaption>Real 3D prints made from maps built in the app.</figcaption>
+          </figure>
+          <h3>How I would measure usability</h3>
+          <ul>
+            <li>Whether a first-time user can build and print a map without guidance, which was one of our goals.</li>
+            <li>Time to build a simple map, compared across tool-layout variations.</li>
+          </ul>
+          <p><span class="todo">TODO: add any client feedback or quotes, and the planned versus delivered scope across the three sprints.</span></p>
+        </section>
+
+        <section id="reflection" class="reveal">
+          <h2><span class="n">09</span> Reflection</h2>
+          <ul>
+            <li>Time spent on design up front paid off. Good structure made refactoring cheap.</li>
+            <li>A weekly group meeting plus pair sessions kept work moving and spread knowledge.</li>
+          </ul>
+          <p><strong>What I'd test next:</strong> a short usability test with people who have never used a CAD tool, to see which tools they find and which they miss.</p>
+        </section>
+
+      </article>
+    </div>
+
+    <nav class="container cs-pager" aria-label="More projects">
+      <a class="prev" href="/flexforecast/"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous project</small><strong>Flex Forecast</strong></a>
+      <a class="next" href="/sloanweb/"><small>Next project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small><strong>Sloan Web Designs</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Elizabeth Sloan</p>
+        <p class="muted">HCI researcher and UX engineer in Rock Island, Illinois. Open to remote work.</p>
+      </div>
+      <ul class="footer-links">
+        <li class="email"><noscript>My email address is hidden from spam bots and needs JavaScript to appear. You can also find it on my LinkedIn profile or in my <a href="/assets/resume.pdf">resume PDF</a>.</noscript></li>
+        <li><a href="https://www.linkedin.com/in/elizabethsloanweb/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a href="https://github.com/ediggy"><i class="fa-brands fa-square-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot_info">Copyright 2023-2026 Elizabeth Sloan</div>
+  </footer>
+</body>
+
+</html>

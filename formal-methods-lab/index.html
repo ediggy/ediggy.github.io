@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: a literature and tool survey plus a focus-group pilot study on how formal-methods experts read timeline visualizations. Research from an aerospace engineering formal-methods lab at Iowa State University, presented at SpaceCHI 2025.">
+  <meta name="theme-color" content="#c70088">
+  <title>Making Formal-Methods Timelines Understandable - Elizabeth Sloan</title>
+  <script>
+    /* Sets the theme before first paint (no flash) and marks JS as available. If script.js never loads, "js" is removed again so nothing stays hidden. */
+    (function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; d.setAttribute('data-theme', t || 'light'); } catch (e) { d.setAttribute('data-theme', 'light'); } setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 4000); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">Elizabeth <span>Sloan</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a class="btn btn-sm" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+              <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <header class="container cs-hero">
+      <p class="breadcrumb"><a href="/portfolio/">Portfolio</a> / Case study</p>
+      <h1>Making Formal-Methods Timelines Understandable</h1>
+      <p class="lede">Engineers from different backgrounds read the same timeline differently. I surveyed how timelines are drawn, then asked experts what they actually understood.</p>
+      <dl class="cs-summary">
+        <div><dt>Role</dt><dd>Graduate HCI researcher and first author <span class="todo">TODO: confirm what you ran (survey, study design, facilitation, analysis)</span></dd></div>
+        <div><dt>Team</dt><dd>Laboratory for Temporal Logic, an aerospace engineering formal-methods lab at Iowa State University. Advisor and co-author: Kristin Yvonne Rozier.</dd></div>
+        <div><dt>Timeline</dt><dd>Part of my research assistantship (June 2023 - September 2025). Presented June 2025.</dd></div>
+        <div><dt>Method</dt><dd>Literature and tool survey, then a qualitative focus-group pilot study (about 8 participants)</dd></div>
+        <div><dt>Outcome</dt><dd>Findings published at SpaceCHI 2025 and presented at the European Astronaut Centre in Germany</dd></div>
+      </dl>
+      <ul class="tags">
+        <li class="tag">Literature survey</li>
+        <li class="tag">Focus group</li>
+        <li class="tag">Information visualization</li>
+        <li class="tag">Formal methods</li>
+        <li class="tag">Accessibility</li>
+      </ul>
+    </header>
+
+    <div class="container cs-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <nav>
+          <ol>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#insights">Insights to decisions</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#solution">Final solution</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="cs-body">
+
+        <section id="contribution" class="reveal">
+          <h2><span class="n">01</span> My contribution</h2>
+          <p>This was part of my master's research in Human-Computer Interaction, in a lab that builds tools and methods for formal verification of safety-critical systems. The paper is part of a broader effort to improve safety by making formal-methods tools more accessible and usable.</p>
+          <p>I surveyed the visualizations used in the field, ran a focus-group pilot study, analyzed what participants said, and wrote the paper as first author. <span class="todo">TODO: confirm and add specifics.</span> The work was supported by a NASA cooperative agreement and a National Science Foundation grant, both named in the paper.</p>
+        </section>
+
+        <section id="problem" class="reveal">
+          <h2><span class="n">02</span> Problem</h2>
+          <p>Timelines plan, schedule and automate uncrewed space missions. People on interdisciplinary design teams build their mental models of time through culture and education, so they can read a timeline differently. That leads to communication barriers and mismatches between a system's design and its users.</p>
+          <p>It matters because testing can find the problems you check for, but cannot show a system is free of problems. Formal methods use mathematical logic to do that, but writing the specification is one of the most critical and challenging parts. Clearer representations of system behavior can help people create and debug specifications.</p>
+        </section>
+
+        <section id="goals" class="reveal">
+          <h2><span class="n">03</span> Goals</h2>
+          <p>The overarching question was "How do we best define usability for system engineers across disciplines?" The pilot study asked two narrower questions:</p>
+          <ol>
+            <li>Does the orientation of a timeline (for example left to right, or top to bottom) change how people interpret time-oriented data?</li>
+            <li>How do shape, structure and layout change comprehension and usability?</li>
+          </ol>
+          <p>It was also meant to help refine future studies by showing promising approaches and pitfalls.</p>
+        </section>
+
+        <section id="research" class="reveal">
+          <h2><span class="n">04</span> Research</h2>
+          <h3>Survey of existing visuals</h3>
+          <p>I based the survey on the standard work on visualizing time-oriented data, which groups representations as linear, cyclical or specialized, and on the visuals that formal-methods tools and courses already use. These included NASA's FRET requirements tool, the WEST tool for mission-time logic, ltl2timeline, the visuals taught in a formal-methods course, a standard model-checking textbook and the Wikipedia page on linear temporal logic.</p>
+          <p>Patterns across them: all show Boolean values, all draw time moving to the right, five of six use circles for data nodes, and every circle-based one uses lines and arrows to show time passing.</p>
+
+          <h3>Focus group</h3>
+          <p>The pilot study was a focus group of about 8 people, so participants could discuss and give qualitative feedback on several timeline representations. They judged clarity, usability and how well each visual communicated time-dependent information. The materials used are linked in the paper.</p>
+        </section>
+
+        <section id="insights" class="reveal">
+          <h2><span class="n">05</span> Insights to decisions</h2>
+          <ul class="insight-list">
+            <li>
+              <div><small>Finding</small>Visuals that resemble automata, a common way to draw temporal-logic timelines, were confusing, even to participants who work with both automata and timelines every day.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Design timeline visuals that are distinct from other representations common in formal methods and systems engineering.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>On a timeline without branches, arrows between nodes are redundant, because the direction of time does not change once established.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Remove arrows and compress the nodes next to each other, which uses space better and lowers mental workload. Keep arrows only where the direction changes.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>One participant described how their vision disabilities affect how they view timelines, and suggested options in a settings menu for color palettes, timeline direction and node shapes.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Offer multiple selectable representations, rather than one fixed view. The demo below sketches the idea.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>One participant preferred a top-to-bottom timeline because it matched their workflow. Cultural and contextual factors may affect how people read time.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Treat orientation as something to study further, not a default to assume.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Participants responded well to abstracting large data sets when zoomed out, with detail returning as you zoom in.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Carry the idea into the aggregate view in <a href="/lunar-gateway-timeline/">the Gateway case study</a>.</div>
+            </li>
+          </ul>
+        </section>
+
+        <section id="process" class="reveal">
+          <h2><span class="n">06</span> Process</h2>
+          <p>The study followed a standard focus-group process, chosen so that other researchers can repeat it:</p>
+          <ol>
+            <li><strong>Introduction and background:</strong> participants got an overview of the study and its goals.</li>
+            <li><strong>Presentation of timeline visuals:</strong> several visualizations, including different directions and structures.</li>
+            <li><strong>Group discussion and feedback:</strong> participants said what felt intuitive or confusing.</li>
+            <li><strong>Conclusion and reflection:</strong> a debrief to give overall impressions and suggest improvements.</li>
+          </ol>
+          <p>Discussing several types of visualization also helped participants come up with new ideas and recall techniques that had worked for them elsewhere.</p>
+        </section>
+
+        <section id="solution" class="reveal">
+          <h2><span class="n">07</span> Final solution</h2>
+          <p>The study produced design directions, not a finished product. This demo shows the same invented Boolean data under different display options. <strong>It is an original illustration, not the figures from the paper and not the study materials.</strong> Notice that T and F letters are shown in every cell, so color is never the only signal.</p>
+
+          <div class="demo" data-demo="timeline">
+            <div class="demo-bar">
+              <h3 class="demo-title">Same data, different views (made-up data)</h3>
+            </div>
+            <div class="demo-body">
+              <div class="review-controls">
+                <label>Direction
+                  <select data-t="direction">
+                    <option value="ltr">Left to right</option>
+                    <option value="ttb">Top to bottom</option>
+                  </select>
+                </label>
+                <label>Node shape
+                  <select data-t="shape">
+                    <option value="circle">Circle</option>
+                    <option value="square">Square</option>
+                  </select>
+                </label>
+                <label>Palette
+                  <select data-t="palette">
+                    <option value="default">Default</option>
+                    <option value="contrast">High contrast</option>
+                    <option value="cvd">Color-blind friendly</option>
+                  </select>
+                </label>
+                <label><input type="checkbox" data-t="arrows" checked> Arrows between steps</label>
+              </div>
+              <div class="hm-wrap">
+                <table class="tl" data-t="stage" aria-label="Two Boolean variables over eight time steps"></table>
+              </div>
+            </div>
+            <p class="demo-note">Turn the arrows off: the direction of time is still clear, which is the point the paper makes for timelines with no branches.</p>
+          </div>
+        </section>
+
+        <section id="results" class="reveal">
+          <h2><span class="n">08</span> Results</h2>
+          <ul>
+            <li>Published a survey of time-oriented visualization techniques, identifying patterns and gaps in historic visuals and industry tools.</li>
+            <li>Reported pilot-study evidence that automata-like timeline visuals confuse expert readers, and that experts want display options.</li>
+            <li>Gave design recommendations: distinct visuals, fewer redundant symbols, and selectable views.</li>
+          </ul>
+          <h3>Limitations (stated in the paper)</h3>
+          <ul>
+            <li><strong>Single method:</strong> a focus group gives qualitative insight, not quantitative measures of usability or performance.</li>
+            <li><strong>Narrow sample:</strong> about 8 people from one research field, so the results lean toward their training.</li>
+          </ul>
+        </section>
+
+        <section id="reflection" class="reveal">
+          <h2><span class="n">09</span> Reflection</h2>
+          <ul>
+            <li>Experts are not immune to confusing diagrams. Familiarity with one notation can get in the way of reading a similar-looking one.</li>
+            <li>A pilot study is most useful for finding the right questions to ask next.</li>
+          </ul>
+          <p><strong>What comes next:</strong> larger studies with a more diverse group of participants, including computer scientists, mathematicians, mechanical and electrical engineers, and visual and UX designers, plus quantitative usability metrics such as task-load analysis. The paper also proposes educational curricula that prepare people to work with these systems.</p>
+          <p class="muted"><small>Read the paper: <a href="https://doi.org/10.4230/OASIcs.SpaceCHI.2025.24" target="_blank" rel="noopener">Understanding Time in Space (SpaceCHI 2025)</a>. More on the <a href="/research/">Research page</a>.</small></p>
+        </section>
+
+      </article>
+    </div>
+
+    <nav class="container cs-pager" aria-label="More projects">
+      <a class="prev" href="/lunar-gateway-timeline/"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous project</small><strong>Visualizing Verification Results for Lunar Gateway Timelines</strong></a>
+      <a class="next" href="/design-tokens/"><small>Next project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small><strong>From Hardcoded Colors to a Design-Token System</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Elizabeth Sloan</p>
+        <p class="muted">HCI researcher and UX engineer in Rock Island, Illinois. Open to remote work.</p>
+      </div>
+      <ul class="footer-links">
+        <li class="email"><noscript>My email address is hidden from spam bots and needs JavaScript to appear. You can also find it on my LinkedIn profile or in my <a href="/assets/resume.pdf">resume PDF</a>.</noscript></li>
+        <li><a href="https://www.linkedin.com/in/elizabethsloanweb/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a href="https://github.com/ediggy"><i class="fa-brands fa-square-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot_info">Copyright 2023-2026 Elizabeth Sloan</div>
+  </footer>
+</body>
+
+</html>

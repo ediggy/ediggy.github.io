@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: Sloan Web Designs, my first end-to-end UX/UI and front-end project. Solo research, wireframes, hi-fi prototype, HTML/CSS/JS build and deployment to GitHub Pages in summer 2022.">
+  <meta name="theme-color" content="#c70088">
+  <title>Sloan Web Designs - Elizabeth Sloan</title>
+  <script>
+    /* Sets the theme before first paint (no flash) and marks JS as available. If script.js never loads, "js" is removed again so nothing stays hidden. */
+    (function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; d.setAttribute('data-theme', t || 'light'); } catch (e) { d.setAttribute('data-theme', 'light'); } setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 4000); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">Elizabeth <span>Sloan</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a class="btn btn-sm" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+              <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <header class="container cs-hero">
+      <p class="breadcrumb"><a href="/portfolio/">Portfolio</a> / Case study</p>
+      <h1>Sloan Web Designs</h1>
+      <p class="lede">My first end-to-end UX and front-end project: a responsive site for my own freelance services, taken from research to wireframes, a high-fidelity prototype, code and deployment.</p>
+      <dl class="cs-summary">
+        <div><dt>Role</dt><dd>Solo UX/UI designer, researcher and developer</dd></div>
+        <div><dt>Team</dt><dd>Just me. I was also the client.</dd></div>
+        <div><dt>Timeline</dt><dd>Summer 2022 (June - September)</dd></div>
+        <div><dt>Tools</dt><dd>Adobe XD, HTML, CSS, JavaScript, GitHub Pages</dd></div>
+        <div><dt>Outcome</dt><dd>A live, responsive site. It is unfinished, and it taught me the full design-to-deploy path.</dd></div>
+      </dl>
+      <ul class="tags">
+        <li class="tag">Competitor review</li>
+        <li class="tag">Wireframing</li>
+        <li class="tag">Mood boards</li>
+        <li class="tag">Responsive design</li>
+        <li class="tag">Informal user testing</li>
+      </ul>
+    </header>
+
+    <div class="container cs-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <nav>
+          <ol>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#insights">Insights to decisions</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#solution">Final solution</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="cs-body">
+
+        <section id="contribution" class="reveal">
+          <h2><span class="n">01</span> My contribution</h2>
+          <p>This was my first deep dive into UX design and front-end web development. The project was built from the bottom up, with myself as the client. The idea was to give myself a website that employers and potential clients could visit to hire my skills. Mostly, it was the first project where I used everything I had learned in my UX/UI and front-end courses.</p>
+          <p>I was the only person who worked on this project. I served as the UX/UI designer, researcher and developer.</p>
+          <figure>
+            <img src="/assets/images/sloanweb/lofi_wireframe.jpg" alt="Wireframes and designs side by side: a low-fidelity wireframe with Welcome, About and Projects sections, a mobile home screen, and a desktop home screen reading Sloan Web Designs, Crafted With Care, with View Work and Request A Quote buttons." loading="lazy">
+          </figure>
+        </section>
+
+        <section id="problem" class="reveal">
+          <h2><span class="n">02</span> Problem</h2>
+          <p>I needed to create a site that showcased my front-end development skills as well as my UX/UI ability.</p>
+          <figure>
+            <img src="/assets/images/sloanweb/problem.jpg" alt="Early design explorations: a Not Ready Yet error page with a cartoon illustration, type size samples in gold, a mood board of photos, and a palette with a list of candidate fonts." loading="lazy">
+            <figcaption>Early explorations: a placeholder page, type sizes, a mood board and a palette.</figcaption>
+          </figure>
+        </section>
+
+        <section id="goals" class="reveal">
+          <h2><span class="n">03</span> Goals</h2>
+          <p>Create a website where employers and clients could find information about me, with a way to get in touch in case they were impressed and wanted to hire me.</p>
+          <figure>
+            <img src="/assets/images/sloanweb/goals.jpg" alt="Four goals. UX/UI design: the end user should be the focus, and should be able to easily achieve their goals on the site. Responsive: the site should fit different screen sizes. Extensibility: the site should have the potential to grow. Elegance: anyone should be able to jump into the code without confusion." loading="lazy">
+          </figure>
+        </section>
+
+        <section id="research" class="reveal">
+          <h2><span class="n">04</span> Research</h2>
+          <p>I explored how other web development companies formatted their sites, to find out how industry standards aligned with my ideas for the site.</p>
+          <p><span class="todo">TODO: add how many sites you reviewed and what patterns you found.</span></p>
+        </section>
+
+        <section id="insights" class="reveal">
+          <h2><span class="n">05</span> Insights to decisions</h2>
+          <ul class="insight-list">
+            <li>
+              <div><small>Finding</small>It wouldn't matter how well the code was written if potential employers couldn't contact me or find the work I've done.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Contact and work were the primary calls to action: "View Work" and "Request A Quote" sit together in the hero.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Friends who tested the wireframes made suggestions.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>I applied them in a high-fidelity prototype, then tested and revised again before coding.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Designing the whole page in code at once was confusing.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>I restarted and split the page into individual sections, so the markup matched the UI design.</div>
+            </li>
+          </ul>
+          <p><span class="todo">TODO: list the specific changes your friends suggested, if you remember them.</span></p>
+        </section>
+
+        <section id="process" class="reveal">
+          <h2><span class="n">06</span> Process</h2>
+
+          <h3>Designing</h3>
+          <p>I started with ideation, as in any UX process. It was important to understand the end user of the site. Afterwards I wireframed and tested with a few close friends. Then I took their suggestions and created a high-fidelity prototype, using mood boards and features inside Adobe XD to refine the details. I ran more tests and made more changes, and started coding once I felt the UI was ready.</p>
+
+          <h3>Developing</h3>
+          <p>Because this was my first time coding a site on my own, I initially made the mistake of trying to design the whole page at once. I had to restart and section the page into individual spaces, to better understand how the markup aligned with the UI design.</p>
+          <p>I also wanted to show that I knew JavaScript, so I added a few changes to a couple of buttons. By then I felt confident in the work, and it was time to show the world what I had to offer.</p>
+
+          <h3>Deploying</h3>
+          <p>This part took considerable research. I had never considered that I would also have to publish a client's site, so it was a wonderful learning experience. Originally I used free hosting from one of my online courses. It worked for a while, but I was ultimately unsatisfied with it. During a separate front-end course a few months after deploying, I learned about GitHub Pages, and that's where the site lives now.</p>
+          <p>
+            <a class="btn btn-sm" href="https://ediggy.github.io/sloanwebdesigns/" target="_blank" rel="noopener">Visit the site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="btn btn-sm btn-ghost" href="https://github.com/ediggy/sloanwebdesigns" target="_blank" rel="noopener">View the code on GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          </p>
+        </section>
+
+        <section id="solution" class="reveal">
+          <h2><span class="n">07</span> Final solution</h2>
+          <figure>
+            <img src="/assets/images/sloanweb/desktop_home.jpg" alt="The desktop home page: a dark navigation bar with Services, Contact and About, a painted-wood background, the title Sloan Web Designs, the tagline Crafted With Care, and View Work and Request A Quote buttons." loading="lazy">
+            <figcaption>Desktop.</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/images/sloanweb/mobile_home.jpg" alt="The mobile home page with a menu button, the same title and tagline, and stacked View Work and Request A Quote buttons." loading="lazy">
+            <figcaption>Mobile.</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/images/sloanweb/results.jpg" alt="More screens from the design: a services strip, a Hall of Fame section with three Coming Soon placeholders, a contact form page with name, phone, email and message fields, and mobile versions of the home page, menu and quote form." loading="lazy">
+            <figcaption>More screens: services, portfolio placeholders, contact form and mobile layouts.</figcaption>
+          </figure>
+        </section>
+
+        <section id="results" class="reveal">
+          <h2><span class="n">08</span> Results</h2>
+          <p>The site is unfinished, but it was a wonderful learning experience in designing, creating and deploying a static web page.</p>
+          <h3>How I would measure success</h3>
+          <ul>
+            <li>The number of inquiries received about hiring my skills.</li>
+            <li>Whether visitors can find my work and the contact form without help.</li>
+          </ul>
+          <p><span class="todo">TODO: add any inquiries or feedback the site actually received.</span></p>
+        </section>
+
+        <section id="reflection" class="reveal">
+          <h2><span class="n">09</span> Reflection</h2>
+          <ul>
+            <li>Sectioning the page to match the design made the build much easier than designing everything at once.</li>
+            <li>Deployment is part of the job. I learned it on my own, and moved the site to GitHub Pages afterwards.</li>
+          </ul>
+          <p><strong>What I'd test next:</strong> a short moderated test with people who hire freelancers, to see whether they find the work samples and the quote form.</p>
+        </section>
+
+      </article>
+    </div>
+
+    <nav class="container cs-pager" aria-label="More projects">
+      <a class="prev" href="/avocetmapplication/"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous project</small><strong>Avocet Map Application</strong></a>
+      <a class="next" href="/portfolio/"><small>All work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small><strong>Back to portfolio</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Elizabeth Sloan</p>
+        <p class="muted">HCI researcher and UX engineer in Rock Island, Illinois. Open to remote work.</p>
+      </div>
+      <ul class="footer-links">
+        <li class="email"><noscript>My email address is hidden from spam bots and needs JavaScript to appear. You can also find it on my LinkedIn profile or in my <a href="/assets/resume.pdf">resume PDF</a>.</noscript></li>
+        <li><a href="https://www.linkedin.com/in/elizabethsloanweb/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a href="https://github.com/ediggy"><i class="fa-brands fa-square-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot_info">Copyright 2023-2026 Elizabeth Sloan</div>
+  </footer>
+</body>
+
+</html>

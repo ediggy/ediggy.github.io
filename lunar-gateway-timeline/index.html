@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: a heat-map method for visualizing the aggregate verification results of many simulated runs of a Lunar Gateway Vehicle System Manager timeline, so engineers can find where and why a timeline fails before it is uplinked. NASA-funded HCI research at Iowa State University.">
+  <meta name="theme-color" content="#c70088">
+  <title>Visualizing Verification Results for Lunar Gateway Timelines - Elizabeth Sloan</title>
+  <script>
+    /* Sets the theme before first paint (no flash) and marks JS as available. If script.js never loads, "js" is removed again so nothing stays hidden. */
+    (function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; d.setAttribute('data-theme', t || 'light'); } catch (e) { d.setAttribute('data-theme', 'light'); } setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 4000); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">Elizabeth <span>Sloan</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a class="btn btn-sm" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+              <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <header class="container cs-hero">
+      <p class="breadcrumb"><a href="/portfolio/">Portfolio</a> / Case study</p>
+      <h1>Visualizing Verification Results for Lunar Gateway Timelines</h1>
+      <p class="lede">How do you show an engineer where a spacecraft timeline fails, across hundreds of simulated runs, before it is uplinked to a vehicle that nobody can reach in time to fix?</p>
+      <dl class="cs-summary">
+        <div><dt>Role</dt><dd>Graduate HCI researcher and developer <span class="todo">TODO: confirm title wording</span></dd></div>
+        <div><dt>Team</dt><dd>Laboratory for Temporal Logic, Iowa State University. Advisor and co-author: Kristin Yvonne Rozier.</dd></div>
+        <div><dt>Timeline</dt><dd>Part of my research assistantship, June 2023 - September 2025</dd></div>
+        <div><dt>Tools</dt><dd>R2U2 runtime verification output, CSV data pipeline, a custom visualization tool (MOUS3)</dd></div>
+        <div><dt>Outcome</dt><dd>A first-look heat-map method, published in a peer-reviewed paper (SpaceCHI 2025). Informally evaluated, not yet tested on real mission data.</dd></div>
+      </dl>
+      <ul class="tags">
+        <li class="tag">Data visualization</li>
+        <li class="tag">Runtime verification</li>
+        <li class="tag">Formal methods</li>
+        <li class="tag">Human factors</li>
+        <li class="tag">Literature survey</li>
+      </ul>
+    </header>
+
+    <div class="container cs-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <nav>
+          <ol>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#insights">Insights to decisions</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#solution">Final solution</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="cs-body">
+
+        <section id="contribution" class="reveal">
+          <h2><span class="n">01</span> My contribution</h2>
+          <p>This work was part of my master's research in Human-Computer Interaction, in an aerospace engineering formal-methods lab, and it was supported by a NASA cooperative agreement. I am the first author of the resulting paper, which I presented at SpaceCHI 4.0 at the European Astronaut Centre in Germany.</p>
+          <p>I surveyed the visualization literature and existing tools, designed the aggregate heat-map view, and built it in an open-source tool. <span class="todo">TODO: confirm and add specifics, such as who built the R2U2 pipeline, what you personally implemented, and any work done while at NASA.</span></p>
+          <p>The funding sources named in the paper are NASA Cooperative Agreement 80NSSC24M0199 and National Science Foundation Grant No. 2152117.</p>
+        </section>
+
+        <section id="problem" class="reveal">
+          <h2><span class="n">02</span> Problem</h2>
+          <p>NASA plans to manage long-term uncrewed operations of the Lunar Gateway by adding tasks and goals to its Vehicle System Manager timeline. These timelines are created and checked on the ground, uplinked, and then run autonomously. They have to be understandable and verifiable, because an error in an uploaded timeline can persist for a long time while the round trip to a distant vehicle plays out.</p>
+          <p>Nobody can be sure what a single timeline will do, because so many variables are in play at once. One way to gain confidence is to simulate the timeline under many different conditions and check each run against requirements. That produces a flood of results. A public NASA briefing on this verification approach notes that realistic timelines produce thousands of verdicts per trial, and that the people reading them mostly care about the failed ones.</p>
+          <p>Engineers need to see, quickly, whether failures cluster at a specific time step, which variables are involved and how often, and whether the problem is the timeline or the underlying system.</p>
+          <p class="muted"><small>Source: <a href="https://ntrs.nasa.gov/api/citations/20260001114/downloads/VSMTimelineVerification_FSW26_C.pdf" target="_blank" rel="noopener">NASA technical presentation on Gateway VSM timeline verification</a> (a NASA JSC team, not my work).</small></p>
+        </section>
+
+        <section id="goals" class="reveal">
+          <h2><span class="n">03</span> Goals</h2>
+          <ul>
+            <li><strong>Find failures fast:</strong> show where in a timeline failures happen and how often, across all simulated runs.</li>
+            <li><strong>Point to causes:</strong> make the violating variables visible, so engineers can debug the timeline or the system.</li>
+            <li><strong>Say "all clear" clearly:</strong> if every run succeeds, the view should make that obvious, too.</li>
+            <li><strong>Scale:</strong> real systems have hundreds or thousands of variables and time steps, so a view that works for a small example must not collapse at that size.</li>
+          </ul>
+        </section>
+
+        <section id="research" class="reveal">
+          <h2><span class="n">04</span> Research</h2>
+          <p>I started from the literature on visualizing time-oriented data, which separates linear, cyclical and specialized representations. Systems engineering tends to describe Boolean values over a single, forward-moving timeline, which a linear view supports naturally with scrolling, zooming and comparing variables.</p>
+          <p>I also reviewed the visualizations used in existing formal-methods tools, including NASA's FRET, the WEST tool for mission-time logic, ltl2timeline, and the way the topic is taught. I found patterns, such as circles for data nodes and arrows for time moving right, and gaps, such as redundant arrows that add mental load. A focus-group pilot study followed, described in <a href="/formal-methods-lab/">its own case study</a>.</p>
+          <p>For the aggregate problem I explored several options, including bar graphs, numeric charts and ideas from the earlier work, and kept the most promising.</p>
+        </section>
+
+        <section id="insights" class="reveal">
+          <h2><span class="n">05</span> Insights to decisions</h2>
+          <ul class="insight-list">
+            <li>
+              <div><small>Finding</small>If failures consistently occur at one time step across all simulations, finding that step and its cause is invaluable for debugging.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>A table with time steps as columns and variables as rows, shaded by the number of failures. Darker means more.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Systems engineers need the violated time steps and variables, the frequency of violations, and the underlying cause.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Each cell also shows the most common failing value (True or False), and failing areas are highlighted so key variables stand out.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>The table has many empty cells. That helps, because it cuts clutter and shows how sparse failures are, but it is poor for storage and gets hard to navigate when the timeline is long.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Accept it for the first version, and plan adaptive filtering, interactive zoom and other representations that balance readability and density.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Focus-group participants liked the idea that, zoomed out, large data sets are abstracted, with detail returning on zoom in.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Treat it as a direction for future work. The demo below illustrates it.</div>
+            </li>
+          </ul>
+        </section>
+
+        <section id="process" class="reveal">
+          <h2><span class="n">06</span> Process</h2>
+
+          <h3>Designing</h3>
+          <p>The design started from the survey and the engineers' needs. The heat map is meant to be read at a glance: darker cells mean more failures, empty cells mean no failures, and the most common failing value is in the cell.</p>
+
+          <h3>Implementing</h3>
+          <p>Timeline data is processed through R2U2, a runtime-verification framework designed for safety-critical systems, which produces verification results against predefined specifications. Those outputs are structured into CSV files, and a visualization tool reads them to show trends, recurring failures and overall behavior across many runs of the timeline.</p>
+          <p><a href="https://github.com/ediggy/MOUS3" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> View the code (MOUS3)</a></p>
+
+          <h3>Evaluating</h3>
+          <p>The usability of the visualization was assessed informally. The paper says so plainly. It also says the approach has not been tested on real mission data, nor validated on large-scale data sets.</p>
+        </section>
+
+        <section id="solution" class="reveal">
+          <h2><span class="n">07</span> Final solution</h2>
+          <p>Below is an interactive illustration of the idea. <strong>All data is invented for the demo. It is not NASA data, and it is not the published tool.</strong> The "group time steps" control illustrates the zoom-out abstraction that is listed as future work.</p>
+
+          <div class="demo" data-demo="heatmap">
+            <div class="demo-bar">
+              <h3 class="demo-title">Aggregate results of 200 simulated runs (made-up data)</h3>
+            </div>
+            <div class="demo-body">
+              <div class="review-controls">
+                <label>Group time steps
+                  <select data-h="zoom">
+                    <option value="1">1 (detail)</option>
+                    <option value="2">2</option>
+                    <option value="4">4 (overview)</option>
+                  </select>
+                </label>
+                <label><input type="checkbox" data-h="failonly"> Hide variables that never failed</label>
+              </div>
+              <div class="hm-wrap">
+                <table class="hm" data-h="table" aria-label="Failure percentage by variable and time step"></table>
+              </div>
+              <div class="hm-legend" aria-hidden="true">
+                <span>Fewer failures</span>
+                <i style="background:#f7d6ea"></i><i style="background:#ee9ccb"></i><i style="background:#d9449f"></i><i style="background:#a0005f"></i><i style="background:#5c0036"></i>
+                <span>More failures</span>
+                <span>(numbers are the percent of runs that failed)</span>
+              </div>
+              <div class="hm-readout" data-h="readout" role="status" aria-live="polite">Select a cell to see the details.</div>
+            </div>
+            <p class="demo-note">Try the first row. A failure spike at steps 5-6 stands out right away, and grouping steps keeps it visible when you zoom out.</p>
+          </div>
+        </section>
+
+        <section id="results" class="reveal">
+          <h2><span class="n">08</span> Results</h2>
+          <ul>
+            <li>Published the aggregate-visualization method as a first look in a peer-reviewed workshop paper, along with a set of key features that make aggregate visuals useful to systems engineers.</li>
+            <li>Shared the tool as open-source code.</li>
+            <li>Limitations are stated openly: informal evaluation only, no real mission data, no large-scale test yet.</li>
+          </ul>
+          <h3>How I would measure success</h3>
+          <ul>
+            <li>Time and accuracy for systems engineers to find the failing time step and variable, compared with reading raw verdicts or simpler charts.</li>
+            <li>Whether engineers can tell a timeline flaw from a system flaw.</li>
+            <li>Task load during debugging, using quantitative task-load measures, as the paper plans.</li>
+          </ul>
+        </section>
+
+        <section id="reflection" class="reveal">
+          <h2><span class="n">09</span> Reflection</h2>
+          <ul>
+            <li>A visualization that works on a small example can fail at real scale. Scalability has to be designed in early, not added later.</li>
+            <li>Showing "no failures" is as important as showing failures, because it tells engineers where not to look.</li>
+            <li>Next steps from the paper: get real-world data sets, add interactive zoom and filtering, and run usability studies with systems engineers.</li>
+          </ul>
+          <p><strong>What I'd test next:</strong> a task-based study where engineers find injected failures in a heat map and in raw output, to compare speed and accuracy.</p>
+          <p class="muted"><small>Read the paper: <a href="https://doi.org/10.4230/OASIcs.SpaceCHI.2025.24" target="_blank" rel="noopener">Understanding Time in Space (SpaceCHI 2025)</a>. More on the <a href="/research/">Research page</a>.</small></p>
+        </section>
+
+      </article>
+    </div>
+
+    <nav class="container cs-pager" aria-label="More projects">
+      <a class="prev" href="/portfolio/"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All work</small><strong>Back to portfolio</strong></a>
+      <a class="next" href="/formal-methods-lab/"><small>Next project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small><strong>Making Formal-Methods Timelines Understandable</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Elizabeth Sloan</p>
+        <p class="muted">HCI researcher and UX engineer in Rock Island, Illinois. Open to remote work.</p>
+      </div>
+      <ul class="footer-links">
+        <li class="email"><noscript>My email address is hidden from spam bots and needs JavaScript to appear. You can also find it on my LinkedIn profile or in my <a href="/assets/resume.pdf">resume PDF</a>.</noscript></li>
+        <li><a href="https://www.linkedin.com/in/elizabethsloanweb/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a href="https://github.com/ediggy"><i class="fa-brands fa-square-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot_info">Copyright 2023-2026 Elizabeth Sloan</div>
+  </footer>
+</body>
+
+</html>

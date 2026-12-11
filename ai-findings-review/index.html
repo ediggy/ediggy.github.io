@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: designing an AI-assisted findings panel for a clinical imaging viewer, with priority ordering, user control, clear empty and disabled states, and an interactive demo built from invented data.">
+  <meta name="theme-color" content="#c70088">
+  <title>AI-Assisted Findings Review - Elizabeth Sloan</title>
+  <script>
+    /* Sets the theme before first paint (no flash) and marks JS as available. If script.js never loads, "js" is removed again so nothing stays hidden. */
+    (function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; d.setAttribute('data-theme', t || 'light'); } catch (e) { d.setAttribute('data-theme', 'light'); } setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 4000); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">Elizabeth <span>Sloan</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a class="btn btn-sm" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+              <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <header class="container cs-hero">
+      <p class="breadcrumb"><a href="/portfolio/">Portfolio</a> / Case study</p>
+      <h1>AI-Assisted Findings Review</h1>
+      <p class="lede">A side panel in a clinical imaging viewer that shows AI-detected findings as zoomed cards, so clinicians can inspect them without zooming by hand, and stays under their control.</p>
+      <dl class="cs-summary">
+        <div><dt>Role</dt><dd>Frontend developer on the feature, plus UX improvements <span class="todo">TODO: confirm title and scope</span></dd></div>
+        <div><dt>Team</dt><dd><span class="todo">TODO: confirm team size</span></dd></div>
+        <div><dt>Timeline</dt><dd>2026 <span class="todo">TODO: confirm start and end months</span></dd></div>
+        <div><dt>Tools</dt><dd>TypeScript, Backbone views, canvas rendering, HTML templates</dd></div>
+        <div><dt>Outcome</dt><dd>A review panel with priority ordering, hover linking, a user preference, and clear empty, paused and off states. Several state-sync bugs were found and fixed.</dd></div>
+      </dl>
+      <ul class="tags">
+        <li class="tag">AI transparency</li>
+        <li class="tag">User control</li>
+        <li class="tag">Progressive disclosure</li>
+        <li class="tag">Error and empty states</li>
+        <li class="tag">Interaction design</li>
+      </ul>
+      <p class="muted">Employer details are anonymized: no product names, screenshots or code. The demo below uses invented artwork and data.</p>
+    </header>
+
+    <div class="container cs-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <nav>
+          <ol>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#insights">Insights to decisions</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#solution">Final solution</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="cs-body">
+
+        <section id="contribution" class="reveal">
+          <h2><span class="n">01</span> My contribution</h2>
+          <p>I worked on how the panel orders and frames findings, the empty, paused and off states, the user preference, and the bugs that made the panel show stale information. I also asked for a simpler approach to the on/off setting when the first design got too complicated.</p>
+          <p><span class="todo">TODO: confirm exactly which parts you led versus supported, and how your teammates contributed.</span></p>
+        </section>
+
+        <section id="problem" class="reveal">
+          <h2><span class="n">02</span> Problem</h2>
+          <p>When AI detects possible findings in an image, a clinician still has to inspect each one. In the main view that meant zooming and panning by hand for every finding, which is slow and easy to skip.</p>
+          <div class="callout">
+            <p class="callout-title">The user story, in short</p>
+            <p>"As a clinician, I want to clearly inspect findings without manually zooming."</p>
+          </div>
+        </section>
+
+        <section id="goals" class="reveal">
+          <h2><span class="n">03</span> Goals</h2>
+          <ul>
+            <li>Show each finding up close, with enough surrounding context to judge it.</li>
+            <li>Show the most important finding types first.</li>
+            <li>Keep the clinician in control: they can turn the panel off, and it respects their filters.</li>
+            <li>Never leave the panel blank without saying why.</li>
+          </ul>
+        </section>
+
+        <section id="research" class="reveal">
+          <h2><span class="n">04</span> Research</h2>
+          <p>The inputs were a product story, a priority requirement, and how the viewer already behaved. I reviewed the existing viewer's tools and panels to see where a new tab fit, and traced how findings, filters and AI results flowed through the interface so I could see where the panel could go stale.</p>
+          <p><span class="todo">TODO: add any clinician feedback, observation sessions or stakeholder input you had. None appears in my records, so I haven't claimed any.</span></p>
+        </section>
+
+        <section id="insights" class="reveal">
+          <h2><span class="n">05</span> Insights to decisions</h2>
+          <ul class="insight-list">
+            <li>
+              <div><small>Finding</small>Cards followed the AI vendor's raw order, so a lower-priority type could appear above the one that mattered most.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>One finding family is always shown first, per a product requirement. Everything else keeps its original relative order. The rule lives in one shared place so every host app behaves the same.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Too tight a crop loses context. Too loose a crop defeats the purpose.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>A square crop centered on the finding, 1.5 times the size of its box, with zoom capped at 2.5 times.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Clinicians already hide, filter and dismiss findings.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>The panel skips findings that are hidden, below the confidence filter or dismissed, and turning off the footer AI toggle also hides the previews.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>A blank panel looks broken.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>Three explicit states: "No findings detected", "Disabled when tools are in use", and "Turn on in Settings". The no-findings message appears only when the panel is enabled and there are zero cards, and that logic is centralized.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Some tools, such as annotation and measurement, can't coexist with the panel.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>The panel pauses and says why while those tools are active, and stays available alongside compatible views.</div>
+            </li>
+            <li>
+              <div><small>Finding</small>Some users never want AI help.</div>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+              <div><small>Decision</small>A Settings checkbox, on by default, stored per workstation. When it's off the tab is hidden, and if it was the only tab the panel says how to turn it back on.</div>
+            </li>
+          </ul>
+        </section>
+
+        <section id="process" class="reveal">
+          <h2><span class="n">06</span> Process</h2>
+
+          <h3>Where it lives</h3>
+          <p>It is a tab in the right-hand panel next to the AI results and image-quality tabs, and it is selected by default when AI detections exist. It works in the single-image view, not the multi-image view. Linking a card to its finding on the image (hover a card to outline the finding, hover a finding to scroll to its card) was scoped as separate work.</p>
+
+          <h3>Simplify the preference</h3>
+          <p>My first design for the on/off setting added and removed the tab live inside the existing view, and it disturbed the state of the AI results. I called it too complicated. The simpler approach is to always build the tab, then hide it. The settings checkbox also had a timing bug: saving is debounced, so reloading immediately re-read the old value and the box "didn't stay off". Delaying the reload slightly fixed it.</p>
+
+          <h3>Bugs that taught me where state goes stale</h3>
+          <ul>
+            <li>Previews didn't update when findings were hidden, because the refresh was wired to the wrong handler.</li>
+            <li>Previews stayed visible after the footer AI toggle was turned off.</li>
+            <li>The tool-disabled state worked only for the first image in an exam. <span class="todo">TODO: confirm this fix shipped.</span></li>
+            <li>A lower-priority type appeared before the priority type, which led to the ordering rule above.</li>
+            <li>The "no findings" message showed at the wrong times.</li>
+            <li>When AI results arrived late, the tab could be skipped. The check now waits for AI start-up to finish.</li>
+          </ul>
+        </section>
+
+        <section id="solution" class="reveal">
+          <h2><span class="n">07</span> Final solution</h2>
+          <p>This demo is original, with invented artwork and data. It is not the product. Try the filter, pick a tool that pauses the panel, turn the setting off, show dismissed findings, and hover a card or an outlined finding. "Simulate slow AI start" shows the waiting state.</p>
+
+          <div class="demo" data-demo="review">
+            <div class="demo-bar">
+              <h3 class="demo-title">Findings review</h3>
+              <button class="ctl-btn secondary" type="button" data-r="reload">Simulate slow AI start</button>
+            </div>
+            <div class="demo-body">
+              <div class="review-controls">
+                <label><input type="checkbox" data-r="enabled" checked> Findings review on (Settings)</label>
+                <label>Active tool
+                  <select data-r="tool">
+                    <option value="none">Pointer</option>
+                    <option value="measure">Measure</option>
+                    <option value="annotate">Annotate</option>
+                  </select>
+                </label>
+                <label>Min confidence <input type="range" data-r="conf" min="0" max="100" value="40"> <output data-r="confOut">40%</output></label>
+                <label><input type="checkbox" data-r="rejected"> Show dismissed findings</label>
+              </div>
+              <div class="review">
+                <div class="viewer" data-r="viewer"></div>
+                <div class="review-panel" aria-live="polite">
+                  <div class="review-cards" data-r="cards"></div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-note">Type A is the priority family, so it sorts first even though the "vendor" returned type B first.</p>
+          </div>
+        </section>
+
+        <section id="results" class="reveal">
+          <h2><span class="n">08</span> Results</h2>
+          <ul>
+            <li>A working panel with priority ordering, consistent crops, filter-aware cards, and explicit empty, paused and off states.</li>
+            <li>A user preference with a clear path back when it's off.</li>
+            <li>A set of state-sync bugs found and fixed, which also made the feature's weak points visible for a planned stabilizing refactor.</li>
+          </ul>
+          <div class="callout">
+            <p class="callout-title">What I don't have yet</p>
+            <p>No usability study or outcome metrics. The benefit to clinicians is the design intent, not a measured result. <span class="todo">TODO: add adoption, time-saved or feedback numbers if you have any.</span></p>
+          </div>
+          <h3>How I would measure success</h3>
+          <ul>
+            <li>Time from opening an image to having inspected each finding.</li>
+            <li>Number of manual zoom actions per image, which should drop.</li>
+            <li>Rate of findings accepted versus dismissed, to see whether the panel supports good judgment.</li>
+            <li>How many people turn the panel off, and why.</li>
+          </ul>
+        </section>
+
+        <section id="reflection" class="reveal">
+          <h2><span class="n">09</span> Reflection</h2>
+          <ul>
+            <li><strong>Tight coupling causes stale UI.</strong> The panel listened to many events from the viewer, and that produced repeated "state didn't update" bugs. A refactor to stabilize it is planned, not done. A behavior checklist is the safety net, because the front end had no unit tests.</li>
+            <li><strong>Simpler beats clever.</strong> "Always build, then hide" replaced live add and remove.</li>
+            <li><strong>Say why.</strong> Empty, paused and off states are part of the design, not edge cases.</li>
+          </ul>
+          <p><strong>What I'd test next:</strong> whether labeling cards as AI-suggested or showing confidence helps clinicians calibrate trust, and whether the priority order matches how clinicians actually triage.</p>
+        </section>
+
+      </article>
+    </div>
+
+    <nav class="container cs-pager" aria-label="More projects">
+      <a class="prev" href="/component-library/"><small><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous project</small><strong>Standardizing Controls and Building a Component Library</strong></a>
+      <a class="next" href="/maynooth/"><small>Next project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></small><strong>Maynooth Furniture</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Elizabeth Sloan</p>
+        <p class="muted">HCI researcher and UX engineer in Rock Island, Illinois. Open to remote work.</p>
+      </div>
+      <ul class="footer-links">
+        <li class="email"><noscript>My email address is hidden from spam bots and needs JavaScript to appear. You can also find it on my LinkedIn profile or in my <a href="/assets/resume.pdf">resume PDF</a>.</noscript></li>
+        <li><a href="https://www.linkedin.com/in/elizabethsloanweb/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a href="https://github.com/ediggy"><i class="fa-brands fa-square-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot_info">Copyright 2023-2026 Elizabeth Sloan</div>
+  </footer>
+</body>
+
+</html>

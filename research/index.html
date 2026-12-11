@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Research by Elizabeth Sloan: an MS in Human-Computer Interaction from Iowa State University, a first-author SpaceCHI 2025 paper on timeline understandability for uncrewed space systems, a talk in Germany, and work with NASA's Lunar Gateway.">
+  <meta name="theme-color" content="#c70088">
+  <title>Research - Elizabeth Sloan</title>
+  <script>
+    /* Sets the theme before first paint (no flash) and marks JS as available. If script.js never loads, "js" is removed again so nothing stays hidden. */
+    (function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; d.setAttribute('data-theme', t || 'light'); } catch (e) { d.setAttribute('data-theme', 'light'); } setTimeout(function () { if (!window.__siteReady) d.classList.remove('js'); }, 4000); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">Elizabeth <span>Sloan</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/research/" aria-current="page">Research</a></li>
+          <li><a class="btn btn-sm" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+              <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container page-head">
+      <p class="eyebrow">Research</p>
+      <h1>Making complex timelines understandable and verifiable</h1>
+      <p class="lede">My research asks how people read, debug and trust the timelines that run safety-critical systems. I did it as a graduate researcher in an aerospace formal-methods lab, with NASA funding.</p>
+    </div>
+
+    <div class="container research-page">
+
+      <section class="reveal" aria-labelledby="edu">
+        <h2 id="edu">Education</h2>
+        <div class="card">
+          <h3>MS, Human-Computer Interaction</h3>
+          <p class="project-meta">Iowa State University &middot; defense passed April 2026</p>
+          <p>Advisor: <a href="https://laboratory.temporallogic.org/" target="_blank" rel="noopener">Kristin Yvonne Rozier</a>, Laboratory for Temporal Logic. Graduate trainee in the NSF Dependable Data-Driven Discovery (D4) program, cohort 2.</p>
+          <p><span class="todo">TODO: confirm how you want to describe your degree status. LinkedIn also lists a PhD in HCI (2023-2028).</span></p>
+        </div>
+        <div class="card" style="margin-top: var(--space-4);">
+          <h3>BA, Computer Science</h3>
+          <p class="project-meta">Augustana College &middot; 2023 &middot; Summa Cum Laude</p>
+        </div>
+      </section>
+
+      <section class="reveal" aria-labelledby="thesis">
+        <h2 id="thesis">Master's thesis</h2>
+        <div class="card">
+          <p><span class="todo">TODO: add the thesis title, abstract summary and a link to the thesis (for example the Iowa State Digital Repository).</span></p>
+        </div>
+      </section>
+
+      <section class="reveal" aria-labelledby="paper">
+        <h2 id="paper">Publication</h2>
+        <div class="card">
+          <h3>Understanding Time in Space: Improving Timeline Understandability for Uncrewed Space Systems</h3>
+          <p class="project-meta">Elizabeth Sloan and Kristin Yvonne Rozier &middot; SpaceCHI 2025 &middot; open access (CC BY 4.0)</p>
+          <p>A work-in-progress paper with three contributions: a survey of historic and industry time-oriented visualizations, a focus-group pilot study of how people interpret timeline visuals, and a first heat-map method for visualizing the results of many verification runs of a spacecraft timeline.</p>
+          <p style="display:flex; flex-wrap:wrap; gap: var(--space-3);">
+            <a class="btn btn-sm" href="https://doi.org/10.4230/OASIcs.SpaceCHI.2025.24" target="_blank" rel="noopener">Read the paper <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="btn btn-sm btn-ghost" href="https://drops.dagstuhl.de/storage/01oasics/oasics-vol130-spacechi2025/OASIcs.SpaceCHI.2025.24/OASIcs.SpaceCHI.2025.24.pdf" target="_blank" rel="noopener">PDF <i class="fa-solid fa-file-pdf" aria-hidden="true"></i></a>
+            <a class="btn btn-sm btn-ghost" href="https://github.com/ediggy/MOUS3" target="_blank" rel="noopener">Visualization tool (MOUS3) <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          </p>
+          <p>Read the two case studies: <a href="/formal-methods-lab/">Making Formal-Methods Timelines Understandable</a> and <a href="/lunar-gateway-timeline/">Visualizing Verification Results for Lunar Gateway Timelines</a>.</p>
+
+          <h4>Cite this paper</h4>
+          <div class="cite-block">
+            <pre id="cite-apa">Sloan, E., &amp; Rozier, K. Y. (2025). Understanding Time in Space: Improving Timeline Understandability for Uncrewed Space Systems. In Advancing Human-Computer Interaction for Space Exploration (SpaceCHI 2025), OASIcs, Vol. 130, pp. 24:1-24:12. Schloss Dagstuhl - Leibniz-Zentrum für Informatik. https://doi.org/10.4230/OASIcs.SpaceCHI.2025.24</pre>
+            <button class="btn btn-sm btn-ghost" type="button" data-copy="#cite-apa"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span>Copy citation</span></button>
+          </div>
+          <div class="cite-block">
+            <pre id="cite-bib">@inproceedings{sloan_rozier_2025_spacechi,
+  author    = {Elizabeth Sloan and Kristin Yvonne Rozier},
+  title     = {Understanding Time in Space: Improving Timeline Understandability for Uncrewed Space Systems},
+  booktitle = {Advancing Human-Computer Interaction for Space Exploration (SpaceCHI 2025)},
+  series    = {Open Access Series in Informatics (OASIcs)},
+  volume    = {130},
+  pages     = {24:1--24:12},
+  year      = {2025},
+  publisher = {Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik},
+  doi       = {10.4230/OASIcs.SpaceCHI.2025.24}
+}</pre>
+            <button class="btn btn-sm btn-ghost" type="button" data-copy="#cite-bib"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span>Copy BibTeX</span></button>
+          </div>
+          <p class="muted"><small>Funding acknowledged in the paper: NASA Cooperative Agreement 80NSSC24M0199 and National Science Foundation Grant No. 2152117.</small></p>
+        </div>
+
+        <div class="card" style="margin-top: var(--space-4);">
+          <h3>Formalizing MLTL Formula Progression in Isabelle/HOL</h3>
+          <p class="project-meta">Katherine Kosaian, Zili Wang, Elizabeth Sloan and Kristin Yvonne Rozier &middot; CICM 2025, Brasilia, Brazil &middot; <a href="https://doi.org/10.48550/arxiv.2410.03465" target="_blank" rel="noopener">arXiv</a></p>
+          <p><span class="todo">TODO: add one sentence on what you contributed to this paper.</span></p>
+        </div>
+      </section>
+
+      <section class="reveal" aria-labelledby="talk">
+        <h2 id="talk">Talk</h2>
+        <div class="card">
+          <h3>SpaceCHI 4.0: Advancing Human-Computer Interaction for Space Exploration</h3>
+          <p class="project-meta">European Astronaut Centre, Cologne, Germany &middot; June 23-24, 2025</p>
+          <p>I presented the paper above at SpaceCHI 4.0, where it appears in the proceedings.</p>
+          <p><span class="todo">TODO: add the talk date, a link to slides or a recording, and a photo if you have one.</span></p>
+        </div>
+      </section>
+
+      <section class="reveal" aria-labelledby="roles">
+        <h2 id="roles">Research and NASA experience</h2>
+        <ol class="role-list">
+          <li class="card">
+            <h3>Human-Computer Interaction Research Assistant</h3>
+            <p class="project-meta">Iowa State University, Laboratory for Temporal Logic &middot; June 2023 - September 2025</p>
+            <p>Researched time-oriented visualization for formal methods and runtime verification of NASA Lunar Gateway timelines, funded by NASA and the National Science Foundation. <span class="todo">TODO: add 1-2 more specifics (studies run, tools built, collaborators).</span></p>
+          </li>
+          <li class="card">
+            <h3>Human Factors Software Engineer, NASA contractor</h3>
+            <p class="project-meta">Jacobs, Houston, Texas &middot; May 2024 - August 2024</p>
+            <p>Created, assessed and developed human factors studies for user interfaces aboard NASA's Lunar Gateway. <span class="todo">TODO: add what you built or studied, as far as you can share publicly.</span></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="reveal" aria-labelledby="interests">
+        <h2 id="interests">What I'm interested in</h2>
+        <ul>
+          <li>Time-oriented data visualization for debugging and verifying autonomous systems.</li>
+          <li>Usability of formal-methods tools, so specialists across disciplines can read the same artifact the same way.</li>
+          <li>Human factors for safety-critical interfaces, from spacecraft timelines to clinical software.</li>
+        </ul>
+        <p style="display:flex; flex-wrap:wrap; gap: var(--space-3);">
+          <a class="btn" href="https://www.linkedin.com/in/elizabethsloanweb/">Talk to me on LinkedIn <i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+          <a class="btn btn-ghost" href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume</a>
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Elizabeth Sloan</p>
+        <p class="muted">HCI researcher and UX engineer in Rock Island, Illinois. Open to remote work.</p>
+      </div>
+      <ul class="footer-links">
+        <li class="email"><noscript>My email address is hidden from spam bots and needs JavaScript to appear. You can also find it on my LinkedIn profile or in my <a href="/assets/resume.pdf">resume PDF</a>.</noscript></li>
+        <li><a href="https://www.linkedin.com/in/elizabethsloanweb/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <li><a href="https://github.com/ediggy"><i class="fa-brands fa-square-github" aria-hidden="true"></i>GitHub</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot_info">Copyright 2023-2026 Elizabeth Sloan</div>
+  </footer>
+</body>
+
+</html>

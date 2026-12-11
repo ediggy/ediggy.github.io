@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Consistent form controls">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff0f9"/>
+      <stop offset="1" stop-color="#ffd9f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <g font-family="Nunito, Arial, sans-serif" font-size="14" font-weight="800" fill="#2a2228">
+    <!-- buttons -->
+    <rect x="48" y="52" width="150" height="48" rx="10" fill="#c70088"/>
+    <text x="123" y="82" text-anchor="middle" fill="#fff">Primary</text>
+    <rect x="214" y="52" width="150" height="48" rx="10" fill="none" stroke="#7c6f77" stroke-width="2"/>
+    <text x="289" y="82" text-anchor="middle">Secondary</text>
+    <rect x="380" y="52" width="100" height="48" rx="10" fill="#b3261e"/>
+    <text x="430" y="82" text-anchor="middle" fill="#fff">Danger</text>
+    <rect x="496" y="52" width="96" height="48" rx="10" fill="#efe6ec" stroke="#d8ced4"/>
+    <text x="544" y="82" text-anchor="middle" fill="#8d7f87">Disabled</text>
+
+    <!-- focus ring example -->
+    <rect x="44" y="132" width="158" height="56" rx="14" fill="none" stroke="#c70088" stroke-width="3"/>
+    <rect x="52" y="140" width="142" height="40" rx="8" fill="#ffffff" stroke="#cfc5cb" stroke-width="2"/>
+    <text x="123" y="166" text-anchor="middle" fill="#7c6f77" font-weight="600">Focus ring</text>
+
+    <!-- checkbox, indeterminate, radio -->
+    <rect x="236" y="144" width="32" height="32" rx="7" fill="#c70088"/>
+    <path d="M244 160 l7 8 l13 -15" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="284" y="144" width="32" height="32" rx="7" fill="#c70088"/>
+    <rect x="292" y="158" width="16" height="4" rx="2" fill="#fff"/>
+    <rect x="332" y="144" width="32" height="32" rx="7" fill="#fff" stroke="#7c6f77" stroke-width="2"/>
+    <circle cx="396" cy="160" r="16" fill="#fff" stroke="#c70088" stroke-width="3"/>
+    <circle cx="396" cy="160" r="7" fill="#c70088"/>
+    <circle cx="444" cy="160" r="16" fill="#fff" stroke="#7c6f77" stroke-width="2"/>
+
+    <!-- switch -->
+    <rect x="492" y="146" width="64" height="30" rx="15" fill="#c70088"/>
+    <circle cx="541" cy="161" r="11" fill="#fff"/>
+    <rect x="566" y="146" width="26" height="30" rx="15" fill="#cfc5cb"/>
+
+    <!-- slider -->
+    <rect x="48" y="232" width="544" height="8" rx="4" fill="#cfc5cb"/>
+    <rect x="48" y="232" width="320" height="8" rx="4" fill="#c70088"/>
+    <circle cx="368" cy="236" r="14" fill="#fff" stroke="#c70088" stroke-width="3"/>
+
+    <!-- tabs -->
+    <g>
+      <rect x="48" y="290" width="544" height="2" fill="#cfc5cb"/>
+      <text x="64" y="282" fill="#c70088">Exam</text>
+      <rect x="48" y="288" width="86" height="4" rx="2" fill="#c70088"/>
+      <text x="164" y="282" fill="#4a3f46">Procedures</text>
+      <text x="290" y="282" fill="#4a3f46">A very long tab la…</text>
+      <text x="470" y="282" fill="#a899a2">Unavailable</text>
+    </g>
+
+    <!-- dialog -->
+    <rect x="48" y="316" width="260" height="56" rx="12" fill="#ffffff" stroke="#cfc5cb" stroke-width="2"/>
+    <rect x="48" y="316" width="260" height="18" rx="12" fill="#f3eef1"/>
+    <rect x="48" y="354" width="260" height="18" rx="12" fill="#f3eef1"/>
+    <rect x="64" y="341" width="200" height="6" rx="3" fill="#d8ced4"/>
+    <rect x="332" y="324" width="260" height="8" rx="4" fill="#d8ced4"/>
+    <rect x="332" y="344" width="200" height="8" rx="4" fill="#d8ced4"/>
+    <rect x="332" y="364" width="130" height="8" rx="4" fill="#d8ced4"/>
+  </g>
+</svg>
